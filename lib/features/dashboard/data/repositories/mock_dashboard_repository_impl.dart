@@ -1,8 +1,8 @@
 import 'dart:math';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/dashboard/data/models/usage_data_model.dart';
-import 'package:hello_vibe/features/dashboard/domain/entities/usage_data.dart';
-import 'package:hello_vibe/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/dashboard/data/models/usage_data_model.dart';
+import 'package:water_app/features/dashboard/domain/entities/usage_data.dart';
+import 'package:water_app/features/dashboard/domain/repositories/dashboard_repository.dart';
 
 class MockDashboardRepositoryImpl implements DashboardRepository {
   @override

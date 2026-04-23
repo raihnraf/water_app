@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/scanner/domain/entities/scan_result.dart';
-import 'package:hello_vibe/features/scanner/domain/repositories/scanner_repository.dart';
-import 'package:hello_vibe/features/scanner/presentation/bloc/scanner_state.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/scanner/domain/entities/scan_result.dart';
+import 'package:water_app/features/scanner/domain/repositories/scanner_repository.dart';
+import 'package:water_app/features/scanner/presentation/bloc/scanner_state.dart';
 
 class ScannerCubit extends Cubit<ScannerState> {
   final ScannerRepository _repository;

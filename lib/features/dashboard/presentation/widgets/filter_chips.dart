@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
-import 'package:hello_vibe/core/constants/app_strings.dart';
-import 'package:hello_vibe/core/constants/app_text_styles.dart';
-import 'package:hello_vibe/features/dashboard/presentation/bloc/dashboard_cubit.dart';
-import 'package:hello_vibe/features/dashboard/presentation/bloc/dashboard_state.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/features/dashboard/presentation/bloc/dashboard_cubit.dart';
+import 'package:water_app/features/dashboard/presentation/bloc/dashboard_state.dart';
 
 class FilterChips extends StatelessWidget {
   const FilterChips({super.key});

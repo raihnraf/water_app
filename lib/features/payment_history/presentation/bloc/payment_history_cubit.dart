@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/payment_history/domain/repositories/payment_history_repository.dart';
-import 'package:hello_vibe/features/payment_history/presentation/bloc/payment_history_state.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/payment_history/domain/repositories/payment_history_repository.dart';
+import 'package:water_app/features/payment_history/presentation/bloc/payment_history_state.dart';
 
 class PaymentHistoryCubit extends Cubit<PaymentHistoryState> {
   final PaymentHistoryRepository _repository;

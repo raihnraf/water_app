@@ -1,4 +1,4 @@
-import 'package:hello_vibe/features/dashboard/domain/entities/usage_data.dart';
+import 'package:water_app/features/dashboard/domain/entities/usage_data.dart';
 
 class UsageDataModel extends UsageData {
   const UsageDataModel({

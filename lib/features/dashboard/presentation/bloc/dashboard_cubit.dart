@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/dashboard/domain/entities/usage_data.dart';
-import 'package:hello_vibe/features/dashboard/domain/repositories/dashboard_repository.dart';
-import 'package:hello_vibe/features/dashboard/presentation/bloc/dashboard_state.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/dashboard/domain/entities/usage_data.dart';
+import 'package:water_app/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:water_app/features/dashboard/presentation/bloc/dashboard_state.dart';
 
 class DashboardCubit extends Cubit<DashboardState> {
   final DashboardRepository _repository;

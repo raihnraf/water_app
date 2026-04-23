@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
-import 'package:hello_vibe/core/constants/app_strings.dart';
-import 'package:hello_vibe/core/constants/app_text_styles.dart';
-import 'package:hello_vibe/features/scanner/presentation/bloc/scanner_cubit.dart';
-import 'package:hello_vibe/features/scanner/presentation/bloc/scanner_state.dart';
-import 'package:hello_vibe/features/scanner/presentation/widgets/camera_overlay.dart';
-import 'package:hello_vibe/features/scanner/presentation/widgets/flash_effect.dart';
-import 'package:hello_vibe/injection_container.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/features/scanner/presentation/bloc/scanner_cubit.dart';
+import 'package:water_app/features/scanner/presentation/bloc/scanner_state.dart';
+import 'package:water_app/features/scanner/presentation/widgets/camera_overlay.dart';
+import 'package:water_app/features/scanner/presentation/widgets/flash_effect.dart';
+import 'package:water_app/injection_container.dart';
 
 class ScannerPage extends StatelessWidget {
   const ScannerPage({super.key});

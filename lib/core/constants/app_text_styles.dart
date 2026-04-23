@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_colors.dart';
 
 class AppTextStyles {
   AppTextStyles._();

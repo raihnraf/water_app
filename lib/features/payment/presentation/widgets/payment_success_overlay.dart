@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
-import 'package:hello_vibe/core/constants/app_strings.dart';
-import 'package:hello_vibe/core/constants/app_text_styles.dart';
-import 'package:hello_vibe/core/utils/helpers.dart';
-import 'package:hello_vibe/routing/app_routes.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/utils/helpers.dart';
+import 'package:water_app/routing/app_routes.dart';
 
 class PaymentSuccessOverlay {
   static void show(BuildContext context) {

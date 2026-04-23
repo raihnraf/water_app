@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
-import 'package:hello_vibe/core/constants/app_strings.dart';
-import 'package:hello_vibe/core/constants/app_text_styles.dart';
-import 'package:hello_vibe/core/widgets/loading_indicator.dart';
-import 'package:hello_vibe/features/profile/domain/entities/user_profile.dart';
-import 'package:hello_vibe/features/profile/presentation/bloc/profile_cubit.dart';
-import 'package:hello_vibe/features/profile/presentation/widgets/water_wave_banner.dart';
-import 'package:hello_vibe/routing/app_routes.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/loading_indicator.dart';
+import 'package:water_app/features/profile/domain/entities/user_profile.dart';
+import 'package:water_app/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:water_app/features/profile/presentation/widgets/water_wave_banner.dart';
+import 'package:water_app/routing/app_routes.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});

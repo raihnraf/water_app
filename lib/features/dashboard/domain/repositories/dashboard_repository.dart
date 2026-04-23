@@ -1,5 +1,5 @@
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/dashboard/domain/entities/usage_data.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/dashboard/domain/entities/usage_data.dart';
 
 abstract class DashboardRepository {
   Future<Result<List<UsageData>>> getWeeklyUsage();

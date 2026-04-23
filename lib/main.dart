@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:hello_vibe/app.dart';
-import 'package:hello_vibe/injection_container.dart';
+import 'package:water_app/app.dart';
+import 'package:water_app/injection_container.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {

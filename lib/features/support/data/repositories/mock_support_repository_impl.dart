@@ -1,8 +1,8 @@
-import 'package:hello_vibe/core/errors/failures.dart';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/support/domain/entities/support_category.dart';
-import 'package:hello_vibe/features/support/domain/entities/support_ticket.dart';
-import 'package:hello_vibe/features/support/domain/repositories/support_repository.dart';
+import 'package:water_app/core/errors/failures.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/support/domain/entities/support_category.dart';
+import 'package:water_app/features/support/domain/entities/support_ticket.dart';
+import 'package:water_app/features/support/domain/repositories/support_repository.dart';
 
 class MockSupportRepositoryImpl implements SupportRepository {
   @override
@@ -10,10 +10,34 @@ class MockSupportRepositoryImpl implements SupportRepository {
     await Future.delayed(const Duration(milliseconds: 400));
     try {
       return const Success([
-        SupportCategory(id: 'billing', label: 'Tagihan', iconName: 'receipt_long'),
-        SupportCategory(id: 'technical', label: 'Teknis', iconName: 'build'),
-        SupportCategory(id: 'account', label: 'Akun', iconName: 'person'),
-        SupportCategory(id: 'faq', label: 'FAQ Umum', iconName: 'help_center'),
+        SupportCategory(
+          id: 'billing',
+          label: 'Tagihan',
+          iconName: 'receipt_long',
+          description: 'Cek tagihan, riwayat & metode bayar',
+          gradientColors: [0xFF0066CC, 0xFF003366],
+        ),
+        SupportCategory(
+          id: 'technical',
+          label: 'Teknis',
+          iconName: 'build',
+          description: 'Masalah meteran, pipa & instalasi',
+          gradientColors: [0xFF00BFA6, 0xFF00696B],
+        ),
+        SupportCategory(
+          id: 'account',
+          label: 'Akun',
+          iconName: 'person',
+          description: 'Ubah data, verifikasi & keamanan',
+          gradientColors: [0xFFFFA726, 0xFFE65C00],
+        ),
+        SupportCategory(
+          id: 'faq',
+          label: 'FAQ Umum',
+          iconName: 'help_center',
+          description: 'Pertanyaan yang sering diajukan',
+          gradientColors: [0xFF7C4DFF, 0xFF4A148C],
+        ),
       ]);
     } catch (e) {
       return const Error(ServerFailure('Gagal memuat kategori'));

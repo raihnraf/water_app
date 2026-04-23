@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
-import 'package:hello_vibe/core/constants/app_strings.dart';
-import 'package:hello_vibe/features/auth/presentation/pages/login_page.dart';
-import 'package:hello_vibe/features/dashboard/presentation/pages/dashboard_page.dart';
-import 'package:hello_vibe/features/payment/presentation/pages/payment_page.dart';
-import 'package:hello_vibe/features/payment_history/presentation/pages/payment_history_page.dart';
-import 'package:hello_vibe/features/profile/presentation/pages/profile_page.dart';
-import 'package:hello_vibe/features/scanner/presentation/pages/scanner_page.dart';
-import 'package:hello_vibe/features/support/presentation/pages/support_page.dart';
-import 'package:hello_vibe/routing/app_routes.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/features/auth/presentation/pages/login_page.dart';
+import 'package:water_app/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:water_app/features/payment/presentation/pages/payment_page.dart';
+import 'package:water_app/features/payment_history/presentation/pages/payment_history_page.dart';
+import 'package:water_app/features/profile/presentation/pages/profile_page.dart';
+import 'package:water_app/features/scanner/presentation/pages/scanner_page.dart';
+import 'package:water_app/features/support/presentation/pages/support_page.dart';
+import 'package:water_app/routing/app_routes.dart';
 
 class AppRouter {
   static final _rootNavigatorKey = GlobalKey<NavigatorState>();

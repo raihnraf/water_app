@@ -1,4 +1,4 @@
-import 'package:hello_vibe/core/errors/failures.dart';
+import 'package:water_app/core/errors/failures.dart';
 
 sealed class Result<T> {
   const Result();

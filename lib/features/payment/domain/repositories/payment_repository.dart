@@ -1,5 +1,5 @@
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/payment/domain/entities/bill.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/payment/domain/entities/bill.dart';
 
 abstract class PaymentRepository {
   Future<Result<Bill>> getCurrentBill();

@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/payment/domain/entities/bill.dart';
-import 'package:hello_vibe/features/payment/domain/repositories/payment_repository.dart';
-import 'package:hello_vibe/features/payment/presentation/bloc/payment_state.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/payment/domain/entities/bill.dart';
+import 'package:water_app/features/payment/domain/repositories/payment_repository.dart';
+import 'package:water_app/features/payment/presentation/bloc/payment_state.dart';
 
 class PaymentCubit extends Cubit<PaymentState> {
   final PaymentRepository _repository;

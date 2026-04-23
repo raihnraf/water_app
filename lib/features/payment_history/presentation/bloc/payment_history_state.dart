@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:hello_vibe/features/payment_history/domain/entities/balance.dart';
-import 'package:hello_vibe/features/payment_history/domain/entities/transaction.dart';
+import 'package:water_app/features/payment_history/domain/entities/balance.dart';
+import 'package:water_app/features/payment_history/domain/entities/transaction.dart';
 
 enum PaymentHistoryStatus { initial, loading, success, error }
 

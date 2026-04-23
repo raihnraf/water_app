@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hello_vibe/features/payment/domain/entities/bill.dart';
+import 'package:water_app/features/payment/domain/entities/bill.dart';
 
 enum PaymentStatus { initial, loading, success, error }
 

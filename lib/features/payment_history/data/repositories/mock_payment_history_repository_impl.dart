@@ -1,8 +1,8 @@
-import 'package:hello_vibe/core/errors/failures.dart';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/payment_history/domain/entities/balance.dart';
-import 'package:hello_vibe/features/payment_history/domain/entities/transaction.dart';
-import 'package:hello_vibe/features/payment_history/domain/repositories/payment_history_repository.dart';
+import 'package:water_app/core/errors/failures.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/payment_history/domain/entities/balance.dart';
+import 'package:water_app/features/payment_history/domain/entities/transaction.dart';
+import 'package:water_app/features/payment_history/domain/repositories/payment_history_repository.dart';
 
 class MockPaymentHistoryRepositoryImpl implements PaymentHistoryRepository {
   @override

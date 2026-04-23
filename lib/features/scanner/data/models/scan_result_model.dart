@@ -1,4 +1,4 @@
-import 'package:hello_vibe/features/scanner/domain/entities/scan_result.dart';
+import 'package:water_app/features/scanner/domain/entities/scan_result.dart';
 
 class ScanResultModel extends ScanResult {
   const ScanResultModel({

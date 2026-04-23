@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/support/domain/repositories/support_repository.dart';
-import 'package:hello_vibe/features/support/presentation/bloc/support_state.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/support/domain/repositories/support_repository.dart';
+import 'package:water_app/features/support/presentation/bloc/support_state.dart';
 
 class SupportCubit extends Cubit<SupportState> {
   final SupportRepository _repository;

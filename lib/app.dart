@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hello_vibe/core/theme/app_theme.dart';
-import 'package:hello_vibe/routing/app_router.dart';
+import 'package:water_app/core/theme/app_theme.dart';
+import 'package:water_app/routing/app_router.dart';
 
 class TkrCustomerApp extends StatelessWidget {
   const TkrCustomerApp({super.key});

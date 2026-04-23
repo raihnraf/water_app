@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/features/profile/domain/entities/user_profile.dart';
+import 'package:water_app/features/profile/domain/entities/user_profile.dart';
 
 enum ProfileStatus { initial, loading, success, error }
 

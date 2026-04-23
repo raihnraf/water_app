@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/features/auth/domain/entities/user.dart';
+import 'package:water_app/features/auth/domain/entities/user.dart';
 
 enum AuthStatus { initial, authenticated, unauthenticated }
 

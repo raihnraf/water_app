@@ -1,7 +1,7 @@
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/payment/data/models/bill_model.dart';
-import 'package:hello_vibe/features/payment/domain/entities/bill.dart';
-import 'package:hello_vibe/features/payment/domain/repositories/payment_repository.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/payment/data/models/bill_model.dart';
+import 'package:water_app/features/payment/domain/entities/bill.dart';
+import 'package:water_app/features/payment/domain/repositories/payment_repository.dart';
 
 class MockPaymentRepositoryImpl implements PaymentRepository {
   @override

@@ -1,8 +1,8 @@
 import 'dart:math';
-import 'package:hello_vibe/core/utils/result.dart';
-import 'package:hello_vibe/features/scanner/data/models/scan_result_model.dart';
-import 'package:hello_vibe/features/scanner/domain/entities/scan_result.dart';
-import 'package:hello_vibe/features/scanner/domain/repositories/scanner_repository.dart';
+import 'package:water_app/core/utils/result.dart';
+import 'package:water_app/features/scanner/data/models/scan_result_model.dart';
+import 'package:water_app/features/scanner/domain/entities/scan_result.dart';
+import 'package:water_app/features/scanner/domain/repositories/scanner_repository.dart';
 
 class MockScannerRepositoryImpl implements ScannerRepository {
   @override

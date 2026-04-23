@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
-import 'package:hello_vibe/core/constants/app_strings.dart';
-import 'package:hello_vibe/core/constants/app_text_styles.dart';
-import 'package:hello_vibe/core/utils/helpers.dart';
-import 'package:hello_vibe/core/widgets/loading_indicator.dart';
-import 'package:hello_vibe/features/payment/presentation/bloc/payment_cubit.dart';
-import 'package:hello_vibe/features/payment/presentation/bloc/payment_state.dart';
-import 'package:hello_vibe/features/payment/presentation/widgets/qris_bottom_sheet.dart';
-import 'package:hello_vibe/injection_container.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/utils/helpers.dart';
+import 'package:water_app/core/widgets/loading_indicator.dart';
+import 'package:water_app/features/payment/presentation/bloc/payment_cubit.dart';
+import 'package:water_app/features/payment/presentation/bloc/payment_state.dart';
+import 'package:water_app/features/payment/presentation/widgets/qris_bottom_sheet.dart';
+import 'package:water_app/injection_container.dart';
 
 class PaymentPage extends StatelessWidget {
   const PaymentPage({super.key});

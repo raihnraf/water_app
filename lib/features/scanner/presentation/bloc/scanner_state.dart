@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hello_vibe/features/scanner/domain/entities/scan_result.dart';
+import 'package:water_app/features/scanner/domain/entities/scan_result.dart';
 
 enum ScannerStatus { initial, capturing, processing, success, error }
 

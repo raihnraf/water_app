@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:hello_vibe/features/support/domain/entities/support_category.dart';
-import 'package:hello_vibe/features/support/domain/entities/support_ticket.dart';
+import 'package:water_app/features/support/domain/entities/support_category.dart';
+import 'package:water_app/features/support/domain/entities/support_ticket.dart';
 
 enum SupportStatus { initial, loading, success, error }
 

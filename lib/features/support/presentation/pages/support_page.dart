@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
-import 'package:hello_vibe/injection_container.dart';
-import 'package:hello_vibe/core/constants/app_strings.dart';
-import 'package:hello_vibe/core/constants/app_text_styles.dart';
-import 'package:hello_vibe/core/widgets/main_app_bar.dart';
-import 'package:hello_vibe/core/widgets/search_field.dart';
-import 'package:hello_vibe/features/support/presentation/bloc/support_cubit.dart';
-import 'package:hello_vibe/features/support/presentation/bloc/support_state.dart';
-import 'package:hello_vibe/features/support/presentation/widgets/category_grid.dart';
-import 'package:hello_vibe/features/support/presentation/widgets/contact_support_section.dart';
-import 'package:hello_vibe/features/support/presentation/widgets/ticket_list.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/injection_container.dart';
+import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/main_app_bar.dart';
+import 'package:water_app/core/widgets/search_field.dart';
+import 'package:water_app/features/support/presentation/bloc/support_cubit.dart';
+import 'package:water_app/features/support/presentation/bloc/support_state.dart';
+import 'package:water_app/features/support/presentation/widgets/category_grid.dart';
+import 'package:water_app/features/support/presentation/widgets/contact_support_section.dart';
+import 'package:water_app/features/support/presentation/widgets/ticket_list.dart';
 
 class SupportPage extends StatelessWidget {
   const SupportPage({super.key});

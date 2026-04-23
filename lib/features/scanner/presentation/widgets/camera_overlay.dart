@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hello_vibe/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_colors.dart';
 
 class CameraOverlay extends StatefulWidget {
   const CameraOverlay({super.key});
