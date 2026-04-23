@@ -7,6 +7,10 @@ class UserProfile extends Equatable {
   final String phone;
   final String? photoUrl;
   final bool isVerified;
+  final String customerNumber;
+  final String address;
+  final String? lastBillAmount;
+  final String? lastBillPeriod;
 
   const UserProfile({
     required this.id,
@@ -15,8 +19,23 @@ class UserProfile extends Equatable {
     required this.phone,
     this.photoUrl,
     this.isVerified = false,
+    this.customerNumber = '',
+    this.address = '',
+    this.lastBillAmount,
+    this.lastBillPeriod,
   });
 
   @override
-  List<Object?> get props => [id, name, email, phone, photoUrl, isVerified];
+  List<Object?> get props => [
+        id,
+        name,
+        email,
+        phone,
+        photoUrl,
+        isVerified,
+        customerNumber,
+        address,
+        lastBillAmount,
+        lastBillPeriod,
+      ];
 }

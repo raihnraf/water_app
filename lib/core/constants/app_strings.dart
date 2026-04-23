@@ -100,6 +100,9 @@ class AppStrings {
 
   // Profile
   static const String verifiedAccount = 'Akun Terverifikasi';
+  static const String customerNumber = 'No. Pelanggan';
+  static const String lastBill = 'Tagihan Terakhir';
+  static const String waterSaving = 'Hemat Air';
   static const String accountSettings = 'Pengaturan Akun';
   static const String accountSettingsDesc =
       'Perbarui info pribadi & keamanan';

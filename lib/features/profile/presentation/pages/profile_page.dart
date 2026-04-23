@@ -7,6 +7,7 @@ import 'package:hello_vibe/core/constants/app_text_styles.dart';
 import 'package:hello_vibe/core/widgets/loading_indicator.dart';
 import 'package:hello_vibe/features/profile/domain/entities/user_profile.dart';
 import 'package:hello_vibe/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:hello_vibe/features/profile/presentation/widgets/water_wave_banner.dart';
 import 'package:hello_vibe/routing/app_routes.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -96,7 +97,6 @@ class _ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
@@ -113,98 +113,102 @@ class _ProfileHeader extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // Decorative gradient
-          Container(
-            height: 80,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  AppColors.surfaceContainerHigh.withOpacity(0.5),
-                  Colors.transparent,
-                ],
-              ),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(8),
-              ),
-            ),
+          // Water Wave Banner
+          WaterWaveBanner(
+            customerNumber: profile.customerNumber,
+            address: profile.address,
+            lastBillAmount: profile.lastBillAmount,
+            lastBillPeriod: profile.lastBillPeriod,
           ),
-          // Avatar
-          Stack(
-            children: [
-              CircleAvatar(
-                radius: 48,
-                backgroundColor: AppColors.surfaceContainerHigh,
-                child: Text(
-                  profile.name.substring(0, 1),
-                  style: AppTextStyles.h1.copyWith(
-                    color: AppColors.primaryContainer,
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: 0,
-                right: 0,
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: AppColors.surfaceContainerLowest,
-                      width: 2,
+          // Avatar (overlaps banner)
+          Transform.translate(
+            offset: const Offset(0, -36),
+            child: Stack(
+              children: [
+                CircleAvatar(
+                  radius: 48,
+                  backgroundColor: AppColors.surfaceContainerLowest,
+                  child: CircleAvatar(
+                    radius: 44,
+                    backgroundColor: AppColors.primaryContainer,
+                    child: Text(
+                      profile.name.substring(0, 1),
+                      style: AppTextStyles.h1.copyWith(
+                        color: AppColors.onPrimaryContainer,
+                      ),
                     ),
                   ),
-                  child: const Icon(
-                    Icons.edit,
-                    color: AppColors.onPrimary,
-                    size: 16,
+                ),
+                Positioned(
+                  bottom: 2,
+                  right: 2,
+                  child: Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.surfaceContainerLowest,
+                        width: 2,
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.edit,
+                      color: AppColors.onPrimary,
+                      size: 16,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          // Name
-          Text(
-            profile.name,
-            style: AppTextStyles.h1.copyWith(fontSize: 24),
-          ),
-          const SizedBox(height: 4),
-          // Email & Phone
-          Text(
-            '${profile.email} • ${profile.phone}',
-            style: AppTextStyles.bodyMd.copyWith(
-              color: AppColors.onSurfaceVariant,
+              ],
             ),
-            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
-          // Verified Badge
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceContainer,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: AppColors.outlineVariant.withOpacity(0.3),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+            child: Column(
               children: [
-                const Icon(
-                  Icons.verified,
-                  size: 16,
-                  color: AppColors.secondary,
-                ),
-                const SizedBox(width: 6),
+                // Name
                 Text(
-                  AppStrings.verifiedAccount,
-                  style: AppTextStyles.labelCaps.copyWith(
-                    color: AppColors.onSurface,
+                  profile.name,
+                  style: AppTextStyles.h1.copyWith(fontSize: 24),
+                ),
+                const SizedBox(height: 4),
+                // Email & Phone
+                Text(
+                  '${profile.email} • ${profile.phone}',
+                  style: AppTextStyles.bodyMd.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                // Verified Badge
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceContainer,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.outlineVariant.withOpacity(0.3),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.verified,
+                        size: 16,
+                        color: AppColors.secondary,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        AppStrings.verifiedAccount,
+                        style: AppTextStyles.labelCaps.copyWith(
+                          color: AppColors.onSurface,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
