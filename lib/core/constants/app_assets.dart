@@ -1,9 +1,8 @@
 class AppAssets {
   AppAssets._();
 
-  static const String paymentSuccess = 'assets/animations/payment_success.json';
-  static const String loading = 'assets/animations/loading.json';
-
-  static const String placeholder = 'assets/images/placeholder.png';
-  static const String appLogo = 'assets/icons/app_logo.png';
+  static const String googleLogo = 'assets/images/google_g.png';
+  static const String whatsappLogo = 'assets/images/whatsapp_logo.png';
+  static const String googleLogoSvg = 'assets/icons/google_logo.svg';
+  static const String whatsappLogoSvg = 'assets/icons/whatsapp_logo.svg';
 }
