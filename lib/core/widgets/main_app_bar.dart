@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:water_app/core/constants/app_assets.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
@@ -11,20 +10,20 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       automaticallyImplyLeading: false,
-      backgroundColor: AppColors.surface.withOpacity(0.9),
+      backgroundColor: AppColors.surface90,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       flexibleSpace: Container(
         decoration: BoxDecoration(
-          color: AppColors.surface.withOpacity(0.9),
+          color: AppColors.surface90,
           border: Border(
             bottom: BorderSide(
-              color: AppColors.outlineVariant.withOpacity(0.3),
+              color: AppColors.outlineVariant30,
             ),
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryContainer.withOpacity(0.05),
+              color: AppColors.primaryContainer05,
               blurRadius: 20,
               offset: const Offset(0, 4),
             ),
@@ -45,17 +44,13 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(
-              color: AppColors.outlineVariant.withOpacity(0.3),
+              color: AppColors.outlineVariant30,
             ),
           ),
           child: ClipOval(
-            child: Image.network(
-              AppAssets.defaultAvatarUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => const Icon(
-                Icons.person,
-                color: AppColors.outline,
-              ),
+            child: const Icon(
+              Icons.person,
+              color: AppColors.outline,
             ),
           ),
         ),

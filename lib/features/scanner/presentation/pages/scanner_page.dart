@@ -49,14 +49,7 @@ class _ScannerViewState extends State<_ScannerView> {
         fit: StackFit.expand,
         children: [
           // Camera Background Feed Simulation
-          Image.network(
-            'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
-            fit: BoxFit.cover,
-            opacity: const AlwaysStoppedAnimation(0.9),
-            errorBuilder: (context, error, stackTrace) => Container(
-              color: AppColors.tertiary,
-            ),
-          ),
+          Container(color: AppColors.tertiary),
           // Subtle blur
           Container(
             color: Colors.black.withOpacity(0.1),

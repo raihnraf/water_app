@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/features/support/domain/entities/support_ticket.dart';
 
@@ -27,6 +29,21 @@ class _TicketItem extends StatelessWidget {
   final SupportTicket ticket;
 
   const _TicketItem({required this.ticket});
+
+  String get _formattedDate {
+    final now = DateTime.now();
+    final diff = now.difference(ticket.updatedAt);
+
+    if (diff.inMinutes < 60) {
+      return 'Diperbarui ${diff.inMinutes} menit yang lalu';
+    } else if (diff.inHours < 24) {
+      return 'Diperbarui ${diff.inHours} jam yang lalu';
+    } else if (diff.inDays < 7) {
+      return 'Diperbarui ${diff.inDays} hari yang lalu';
+    } else {
+      return 'Diperbarui ${DateFormat('dd MMM yyyy', 'id_ID').format(ticket.updatedAt)}';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +101,7 @@ class _TicketItem extends StatelessWidget {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            ticket.status,
+                            ticket.isResolved ? AppStrings.resolved : AppStrings.inProgress,
                             style: AppTextStyles.labelCaps.copyWith(
                               fontSize: 10,
                               color: statusTextColor,
@@ -107,7 +124,7 @@ class _TicketItem extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      ticket.updatedAt,
+                      _formattedDate,
                       style: AppTextStyles.bodySm.copyWith(
                         color: ticket.isResolved
                             ? AppColors.outline

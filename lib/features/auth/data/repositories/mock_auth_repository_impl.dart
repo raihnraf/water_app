@@ -40,7 +40,7 @@ class MockAuthRepositoryImpl implements AuthRepository {
         name: 'Dewi Sartika',
         email: 'dewi.sartika@gmail.com',
         phone: '+62 813-5555-1234',
-        photoUrl: 'https://i.pravatar.cc/150?img=5',
+        photoUrl: null,
         isVerified: true,
       ),
     );

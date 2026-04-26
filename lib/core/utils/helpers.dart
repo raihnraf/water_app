@@ -3,10 +3,13 @@ import 'package:intl/intl.dart';
 class Helpers {
   Helpers._();
 
+  /// Default locale for the application (Indonesian)
+  static const String _defaultLocale = 'id_ID';
+
   static String formatCurrency(double amount) {
     try {
       return NumberFormat.currency(
-        locale: 'id_ID',
+        locale: _defaultLocale,
         symbol: 'Rp ',
         decimalDigits: 0,
       ).format(amount);
@@ -18,7 +21,7 @@ class Helpers {
 
   static String formatDate(DateTime date) {
     try {
-      return DateFormat('dd MMM yyyy', 'id_ID').format(date);
+      return DateFormat('dd MMM yyyy', _defaultLocale).format(date);
     } catch (_) {
       return '${date.day.toString().padLeft(2, '0')} ${_monthName(date.month)} ${date.year}';
     }
@@ -26,7 +29,7 @@ class Helpers {
 
   static String formatShortDate(DateTime date) {
     try {
-      return DateFormat('dd/MM', 'id_ID').format(date);
+      return DateFormat('dd/MM', _defaultLocale).format(date);
     } catch (_) {
       return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}';
     }
@@ -34,7 +37,7 @@ class Helpers {
 
   static String formatShortMonth(DateTime date) {
     try {
-      return DateFormat('MMM', 'id_ID').format(date);
+      return DateFormat('MMM', _defaultLocale).format(date);
     } catch (_) {
       return _monthName(date.month);
     }
@@ -42,7 +45,7 @@ class Helpers {
 
   static String formatDateTime(DateTime date) {
     try {
-      return DateFormat('dd MMM yyyy, HH:mm', 'id_ID').format(date);
+      return DateFormat('dd MMM yyyy, HH:mm', _defaultLocale).format(date);
     } catch (_) {
       return '${date.day.toString().padLeft(2, '0')} ${_monthName(date.month)} ${date.year}, ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
     }
@@ -62,19 +65,8 @@ class Helpers {
 
   static String _monthName(int month) {
     const names = [
-      '',
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'Mei',
-      'Jun',
-      'Jul',
-      'Agt',
-      'Sep',
-      'Okt',
-      'Nov',
-      'Des',
+      '', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+      'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des',
     ];
     return names[month];
   }

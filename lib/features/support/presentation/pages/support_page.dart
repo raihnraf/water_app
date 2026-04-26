@@ -4,6 +4,7 @@ import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/injection_container.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/error_retry_view.dart';
 import 'package:water_app/core/widgets/main_app_bar.dart';
 import 'package:water_app/core/widgets/search_field.dart';
 import 'package:water_app/features/support/presentation/bloc/support_cubit.dart';
@@ -38,11 +39,9 @@ class _SupportView extends StatelessWidget {
           }
 
           if (state.status == SupportStatus.error) {
-            return Center(
-              child: Text(
-                state.errorMessage ?? AppStrings.errorGeneric,
-                style: AppTextStyles.bodyMd,
-              ),
+            return ErrorRetryView(
+              message: state.errorMessage ?? AppStrings.errorGeneric,
+              onRetry: () => context.read<SupportCubit>().loadSupportData(),
             );
           }
 

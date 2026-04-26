@@ -1,14 +1,14 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:water_app/core/utils/result.dart';
-import 'package:water_app/features/profile/domain/entities/user_profile.dart';
+import 'package:water_app/features/profile/domain/entities/customer_profile.dart';
 import 'package:water_app/features/profile/domain/repositories/profile_repository.dart';
 
 enum ProfileStatus { initial, loading, success, error }
 
 class ProfileState extends Equatable {
   final ProfileStatus status;
-  final UserProfile? profile;
+  final CustomerProfile? profile;
   final String? errorMessage;
 
   const ProfileState({
@@ -24,7 +24,7 @@ class ProfileState extends Equatable {
   }) {
     return ProfileState(
       status: status ?? this.status,
-      profile: profile == _sentinel ? this.profile : profile as UserProfile?,
+      profile: profile == _sentinel ? this.profile : profile as CustomerProfile?,
       errorMessage:
           errorMessage == _sentinel ? this.errorMessage : errorMessage as String?,
     );
@@ -45,12 +45,12 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(state.copyWith(status: ProfileStatus.loading));
     final result = await _repository.getProfile();
     switch (result) {
-      case Success<UserProfile>():
+      case Success<CustomerProfile>():
         emit(state.copyWith(
           status: ProfileStatus.success,
           profile: result.data,
         ));
-      case Error<UserProfile>():
+      case Error<CustomerProfile>():
         emit(state.copyWith(
           status: ProfileStatus.error,
           errorMessage: result.failure.message,

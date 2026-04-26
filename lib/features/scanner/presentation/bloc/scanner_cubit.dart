@@ -11,7 +11,8 @@ class ScannerCubit extends Cubit<ScannerState> {
 
   Future<void> captureAndSubmit() async {
     emit(state.copyWith(status: ScannerStatus.capturing));
-    await Future.delayed(const Duration(milliseconds: 300));
+    // M-01: UI animation delay kept here as it's UX-related, not mock data
+    await Future.delayed(const Duration(milliseconds: 150));
     emit(state.copyWith(status: ScannerStatus.processing));
 
     final result = await _repository.submitScan('mock_image_path');

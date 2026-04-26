@@ -160,7 +160,7 @@ class QrisBottomSheet {
                   label: BlocBuilder<PaymentCubit, PaymentState>(
                     builder: (context, state) {
                       return Text(
-                        state.isPaying ? 'Memproses...' : AppStrings.confirmPayment,
+                        state.isPaying ? AppStrings.processing : AppStrings.confirmPayment,
                         style: AppTextStyles.button,
                       );
                     },

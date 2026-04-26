@@ -14,80 +14,103 @@ void main() {
   late MockDashboardRepository repository;
   late DashboardCubit cubit;
 
-  final testUsageData = [
-    UsageData(date: DateTime(2024, 3, 1), usage: 1.2, cost: 10200),
-    UsageData(date: DateTime(2024, 3, 2), usage: 0.9, cost: 7650),
-  ];
+  final tUsageData = UsageData(
+    date: DateTime(2026, 4, 1),
+    usage: 30,
+    cost: 255000,
+  );
 
   setUp(() {
     repository = MockDashboardRepository();
     cubit = DashboardCubit(repository);
   });
 
-  tearDown(() {
-    cubit.close();
-  });
-
   group('DashboardCubit', () {
-    test('initial state is weekly filter with empty data', () {
-      expect(cubit.state.filter, FilterType.weekly);
-      expect(cubit.state.data, isEmpty);
-      expect(cubit.state.isLoading, isFalse);
-      expect(cubit.state.errorMessage, isNull);
+    test('initial state is DashboardState with weekly filter', () {
+      expect(cubit.state, const DashboardState(filter: FilterType.weekly));
     });
 
     blocTest<DashboardCubit, DashboardState>(
-      'emits [loading, loaded] when loadData succeeds with weekly filter',
-      setUp: () {
-        when(() => repository.getWeeklyUsage())
-            .thenAnswer((_) async => Success(testUsageData));
+      'loadData emits loading then success for weekly',
+      build: () {
+        when(() => repository.getWeeklyUsage()).thenAnswer(
+          (_) async => Success([tUsageData]),
+        );
+        return cubit;
       },
-      build: () => cubit,
       act: (cubit) => cubit.loadData(),
       expect: () => [
-        DashboardState(isLoading: true),
-        DashboardState(isLoading: false, data: testUsageData),
+        const DashboardState(isLoading: true),
+        DashboardState(isLoading: false, data: [tUsageData]),
+      ],
+      verify: (_) {
+        verify(() => repository.getWeeklyUsage()).called(1);
+      },
+    );
+
+    blocTest<DashboardCubit, DashboardState>(
+      'loadData emits loading then success for monthly',
+      build: () {
+        when(() => repository.getMonthlyUsage()).thenAnswer(
+          (_) async => Success([tUsageData]),
+        );
+        return cubit;
+      },
+      seed: () => const DashboardState(filter: FilterType.monthly),
+      act: (cubit) => cubit.loadData(),
+      expect: () => [
+        const DashboardState(filter: FilterType.monthly, isLoading: true),
+        DashboardState(
+          filter: FilterType.monthly,
+          isLoading: false,
+          data: [tUsageData],
+        ),
       ],
     );
 
     blocTest<DashboardCubit, DashboardState>(
-      'emits [loading, error] when loadData fails',
-      setUp: () {
-        when(() => repository.getWeeklyUsage())
-            .thenAnswer((_) async => Error<List<UsageData>>(const ServerFailure('Network error')));
+      'loadData emits loading then error on failure',
+      build: () {
+        when(() => repository.getWeeklyUsage()).thenAnswer(
+          (_) async => const Error(ServerFailure('Server error')),
+        );
+        return cubit;
       },
-      build: () => cubit,
       act: (cubit) => cubit.loadData(),
       expect: () => [
-        DashboardState(isLoading: true),
-        const DashboardState(isLoading: false, errorMessage: 'Network error'),
+        const DashboardState(isLoading: true),
+        const DashboardState(
+          isLoading: false,
+          errorMessage: 'Server error',
+        ),
       ],
     );
 
     blocTest<DashboardCubit, DashboardState>(
-      'emits [loading, loaded] when loadData succeeds with monthly filter',
-      setUp: () {
-        when(() => repository.getMonthlyUsage())
-            .thenAnswer((_) async => Success(testUsageData));
-      },
+      'changeFilter with same filter does nothing',
       build: () => cubit,
+      act: (cubit) => cubit.changeFilter(FilterType.weekly),
+      expect: () => <DashboardState>[],
+    );
+
+    blocTest<DashboardCubit, DashboardState>(
+      'changeFilter with different filter triggers loadData',
+      build: () {
+        when(() => repository.getMonthlyUsage()).thenAnswer(
+          (_) async => Success([tUsageData]),
+        );
+        return cubit;
+      },
       act: (cubit) => cubit.changeFilter(FilterType.monthly),
       expect: () => [
         const DashboardState(filter: FilterType.monthly),
         const DashboardState(filter: FilterType.monthly, isLoading: true),
-        DashboardState(filter: FilterType.monthly, data: testUsageData),
+        DashboardState(
+          filter: FilterType.monthly,
+          isLoading: false,
+          data: [tUsageData],
+        ),
       ],
-    );
-
-    blocTest<DashboardCubit, DashboardState>(
-      'does not emit when changeFilter is called with same filter',
-      setUp: () {
-        when(() => repository.getWeeklyUsage())
-            .thenAnswer((_) async => Success(testUsageData));
-      },
-      build: () => cubit,
-      act: (cubit) => cubit.changeFilter(FilterType.weekly),
-      expect: () => [],
     );
   });
 }

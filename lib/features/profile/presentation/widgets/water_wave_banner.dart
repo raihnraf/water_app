@@ -1,21 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/utils/helpers.dart';
 
 class WaterWaveBanner extends StatelessWidget {
   final String customerNumber;
   final String address;
-  final String? lastBillAmount;
-  final String? lastBillPeriod;
+  final double? lastBillAmount;
+  final DateTime? lastBillDate;
 
   const WaterWaveBanner({
     super.key,
     required this.customerNumber,
     required this.address,
     this.lastBillAmount,
-    this.lastBillPeriod,
+    this.lastBillDate,
   });
+
+  String get _formattedBillAmount {
+    if (lastBillAmount == null) return '';
+    return Helpers.formatCurrency(lastBillAmount!);
+  }
+
+  String get _formattedBillPeriod {
+    if (lastBillDate == null) return '';
+    return DateFormat('MMM yyyy', 'id_ID').format(lastBillDate!);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +40,8 @@ class WaterWaveBanner extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF003366),
-              Color(0xFF0066CC),
+              AppColors.primaryContainer,
+              AppColors.primary,
               Color(0xFF0088DD),
             ],
           ),
@@ -123,7 +135,7 @@ class WaterWaveBanner extends StatelessWidget {
                     ],
                   ),
                   const Spacer(),
-                  if (lastBillAmount != null && lastBillPeriod != null)
+                  if (lastBillAmount != null && lastBillDate != null)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -138,7 +150,7 @@ class WaterWaveBanner extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              lastBillAmount!,
+                              _formattedBillAmount,
                               style: AppTextStyles.h3.copyWith(
                                 color: AppColors.onPrimary,
                                 fontSize: 18,
@@ -157,7 +169,7 @@ class WaterWaveBanner extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            lastBillPeriod!,
+                            _formattedBillPeriod,
                             style: AppTextStyles.labelCaps.copyWith(
                               color: AppColors.secondaryFixed,
                               fontSize: 11,

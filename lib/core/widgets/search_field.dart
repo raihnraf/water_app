@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 
 class SearchField extends StatelessWidget {
@@ -30,21 +31,21 @@ class SearchField extends StatelessWidget {
           color: AppColors.outline,
         ),
         filled: true,
-        fillColor: AppColors.surfaceContainerHighest.withOpacity(0.5),
+        fillColor: AppColors.surfaceContainerHighest50,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
           borderSide: BorderSide(
-            color: AppColors.outlineVariant.withOpacity(0.5),
+            color: AppColors.outlineVariant50,
           ),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
           borderSide: BorderSide(
-            color: AppColors.outlineVariant.withOpacity(0.5),
+            color: AppColors.outlineVariant50,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
           borderSide: const BorderSide(color: AppColors.secondary),
         ),
         contentPadding: const EdgeInsets.symmetric(

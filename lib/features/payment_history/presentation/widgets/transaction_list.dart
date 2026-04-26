@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
 import 'package:water_app/features/payment_history/domain/entities/transaction.dart';
@@ -18,7 +20,10 @@ class TransactionList extends StatelessWidget {
       separatorBuilder: (_, __) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         final transaction = transactions[index];
-        return _TransactionItem(transaction: transaction);
+        return _TransactionItem(
+          key: ValueKey('transaction_${transaction.id}'),
+          transaction: transaction,
+        );
       },
     );
   }
@@ -27,68 +32,85 @@ class TransactionList extends StatelessWidget {
 class _TransactionItem extends StatelessWidget {
   final Transaction transaction;
 
-  const _TransactionItem({required this.transaction});
+  const _TransactionItem({
+    super.key,
+    required this.transaction,
+  });
 
-  Color _getStatusBgColor(String status) {
+  bool get _isNegative => transaction.status == TransactionStatus.received;
+
+  bool get _isDimmed => transaction.status == TransactionStatus.received;
+
+  String get _subtitle {
+    if (transaction.date != null) {
+      return 'Diterbitkan: ${DateFormat('dd MMM yyyy', 'id_ID').format(transaction.date!)}';
+    }
+    return '';
+  }
+
+  Color _getStatusBgColor(TransactionStatus status) {
     switch (status) {
-      case 'unpaid':
+      case TransactionStatus.unpaid:
         return AppColors.errorContainer;
-      case 'paid':
+      case TransactionStatus.paid:
         return AppColors.secondaryContainer;
-      case 'received':
+      case TransactionStatus.received:
         return Colors.transparent;
-      default:
-        return AppColors.surfaceContainerHighest;
     }
   }
 
-  Color _getStatusTextColor(String status) {
+  Color _getStatusTextColor(TransactionStatus status) {
     switch (status) {
-      case 'unpaid':
+      case TransactionStatus.unpaid:
         return AppColors.onErrorContainer;
-      case 'paid':
+      case TransactionStatus.paid:
         return AppColors.onSecondaryContainer;
-      case 'received':
-        return AppColors.onSurfaceVariant;
-      default:
+      case TransactionStatus.received:
         return AppColors.onSurfaceVariant;
     }
   }
 
-  Color _getAmountColor(String status, bool isNegative) {
-    if (isNegative) return AppColors.secondary;
+  Color _getAmountColor() {
+    if (_isNegative) return AppColors.secondary;
     return AppColors.onSurface;
   }
 
-  Color _getIconBgColor(String status) {
-    if (status == 'received') {
+  Color _getIconBgColor(TransactionStatus status) {
+    if (status == TransactionStatus.received) {
       return AppColors.primaryContainer;
     }
     return AppColors.surfaceVariant;
   }
 
-  Color _getIconColor(String status) {
-    if (status == 'received') {
+  Color _getIconColor(TransactionStatus status) {
+    if (status == TransactionStatus.received) {
       return AppColors.onPrimaryContainer;
     }
     return AppColors.onSurfaceVariant;
   }
 
-  IconData _getIcon(String name) {
-    switch (name) {
-      case 'receipt_long':
-        return Icons.receipt_long;
-      case 'account_balance':
-        return Icons.account_balance;
-      default:
-        return Icons.receipt;
+  IconData _getIcon(TransactionStatus status) {
+    if (status == TransactionStatus.received) {
+      return Icons.account_balance;
+    }
+    return Icons.receipt_long;
+  }
+
+  String _statusLabel(TransactionStatus status) {
+    switch (status) {
+      case TransactionStatus.unpaid:
+        return AppStrings.unpaid;
+      case TransactionStatus.paid:
+        return AppStrings.paid;
+      case TransactionStatus.received:
+        return AppStrings.received;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Opacity(
-      opacity: transaction.isDimmed ? 0.8 : 1.0,
+      opacity: _isDimmed ? 0.8 : 1.0,
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -115,7 +137,7 @@ class _TransactionItem extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                _getIcon(transaction.iconName),
+                _getIcon(transaction.status),
                 color: _getIconColor(transaction.status),
               ),
             ),
@@ -132,7 +154,7 @@ class _TransactionItem extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    transaction.subtitle,
+                    _subtitle,
                     style: AppTextStyles.bodySm,
                   ),
                 ],
@@ -143,18 +165,15 @@ class _TransactionItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  transaction.isNegative
+                  _isNegative
                       ? '-${Helpers.formatCurrency(transaction.amount)}'
                       : Helpers.formatCurrency(transaction.amount),
                   style: AppTextStyles.h3.copyWith(
-                    color: _getAmountColor(
-                      transaction.status,
-                      transaction.isNegative,
-                    ),
+                    color: _getAmountColor(),
                   ),
                 ),
                 const SizedBox(height: 4),
-                if (transaction.statusLabel != null)
+                if (transaction.status != TransactionStatus.received)
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -164,7 +183,7 @@ class _TransactionItem extends StatelessWidget {
                       color: _getStatusBgColor(transaction.status),
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(
-                        color: transaction.status == 'unpaid'
+                        color: transaction.status == TransactionStatus.unpaid
                             ? AppColors.error.withOpacity(0.2)
                             : AppColors.secondary.withOpacity(0.2),
                       ),
@@ -172,14 +191,14 @@ class _TransactionItem extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (transaction.status == 'paid')
+                        if (transaction.status == TransactionStatus.paid)
                           const Icon(
                             Icons.check,
                             size: 12,
                             color: AppColors.onSecondaryContainer,
                           ),
                         Text(
-                          transaction.statusLabel!,
+                          _statusLabel(transaction.status),
                           style: AppTextStyles.labelCaps.copyWith(
                             color: _getStatusTextColor(transaction.status),
                           ),
@@ -189,7 +208,7 @@ class _TransactionItem extends StatelessWidget {
                   )
                 else if (transaction.date != null)
                   Text(
-                    transaction.date!,
+                    Helpers.formatDate(transaction.date!),
                     style: AppTextStyles.bodySm,
                   ),
               ],

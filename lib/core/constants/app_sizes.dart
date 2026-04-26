@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+import 'package:water_app/core/constants/app_colors.dart';
+
 class AppSizes {
   AppSizes._();
 
@@ -55,4 +58,23 @@ class AppSizes {
   static const double avatarEditButtonSize = 32;
   static const double avatarEditIconSize = 16;
   static const double settingsIconContainer = 40;
+
+  // Box shadows
+  static const BoxShadow shadowSm = BoxShadow(
+    color: AppColors.primaryContainer08,
+    blurRadius: 20,
+    offset: Offset(0, 4),
+  );
+
+  static const BoxShadow shadowMd = BoxShadow(
+    color: AppColors.primaryContainer15,
+    blurRadius: 30,
+    offset: Offset(0, 8),
+  );
+
+  static const BoxShadow shadowLg = BoxShadow(
+    color: AppColors.primaryContainer15,
+    blurRadius: 40,
+    offset: Offset(0, 12),
+  );
 }

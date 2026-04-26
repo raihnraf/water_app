@@ -78,6 +78,7 @@ class AppStrings {
   static const String loadMoreTransactions = 'Muat Lebih Banyak';
   static const String unpaid = 'BELUM DIBAYAR';
   static const String paid = 'DIBAYAR';
+  static const String received = 'DITERIMA';
   static const String paymentReceived = 'Pembayaran Diterima';
   static const String paidVia = 'Dibayar via';
   static const String utilityBill = 'Tagihan Utilitas';
@@ -97,6 +98,15 @@ class AppStrings {
   static const String focus = 'Fokus';
   static const String gallery = 'Galeri';
   static const String manualEntry = 'Input Manual';
+
+  // Chart
+  static const String dailyUsageSubtitle = 'Pemakaian harian (m³)';
+
+  // Dashboard insights
+  static const String monitoredDays = 'Hari Dipantau';
+  static const String insufficientData = 'Data belum cukup untuk perbandingan';
+  static const String savingsVsStart = 'lebih hemat vs awal periode';
+  static const String higherVsStart = 'lebih tinggi vs awal periode';
 
   // Profile
   static const String verifiedAccount = 'Akun Terverifikasi';
@@ -142,4 +152,21 @@ class AppStrings {
       'Terjadi kesalahan. Silakan coba lagi.';
   static const String errorNetwork =
       'Kesalahan jaringan. Periksa koneksi Anda.';
+  static const String errorAuth =
+      'Sesi login telah berakhir. Silakan login kembali.';
+  static const String errorPayment =
+      'Pembayaran gagal. Silakan coba lagi.';
+  static const String errorValidation =
+      'Data tidak valid. Silakan periksa kembali.';
+  static const String errorPermission =
+      'Anda tidak memiliki izin untuk mengakses fitur ini.';
+  static const String errorNotFound =
+      'Data tidak ditemukan.';
+  static const String errorServer =
+      'Terjadi kesalahan pada server. Silakan coba lagi nanti.';
+  static const String loadSupportFailed = 'Gagal memuat data bantuan';
+  static const String loadPaymentHistoryFailed = 'Gagal memuat riwayat pembayaran';
+
+  // Actions
+  static const String retryLabel = 'Coba Lagi';
 }

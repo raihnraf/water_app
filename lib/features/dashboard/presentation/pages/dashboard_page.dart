@@ -6,6 +6,7 @@ import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
 import 'package:water_app/core/widgets/app_sliver_app_bar.dart';
+import 'package:water_app/core/widgets/error_retry_view.dart';
 import 'package:water_app/core/widgets/loading_indicator.dart';
 import 'package:water_app/features/dashboard/presentation/bloc/dashboard_cubit.dart';
 import 'package:water_app/features/dashboard/presentation/bloc/dashboard_state.dart';
@@ -59,11 +60,9 @@ class _DashboardView extends StatelessWidget {
                       );
                     }
                     if (state.errorMessage != null) {
-                      return Center(
-                        child: Text(
-                          state.errorMessage!,
-                          style: AppTextStyles.bodyMd,
-                        ),
+                      return ErrorRetryView(
+                        message: state.errorMessage!,
+                        onRetry: () => context.read<DashboardCubit>().loadData(),
                       );
                     }
                     return Column(
@@ -302,7 +301,7 @@ class _DashboardView extends StatelessWidget {
             const Icon(Icons.info_outline, size: 14, color: AppColors.secondaryFixed),
             const SizedBox(width: 4),
             Text(
-              'Data belum cukup untuk perbandingan',
+              AppStrings.insufficientData,
               style: AppTextStyles.labelCaps.copyWith(
                 color: AppColors.secondaryFixed,
                 fontSize: 11,
@@ -316,8 +315,8 @@ class _DashboardView extends StatelessWidget {
     final isSaving = percentage < 0;
     final displayPercentage = percentage.abs().toStringAsFixed(0);
     final message = isSaving
-        ? '$displayPercentage% lebih hemat vs awal periode'
-        : '$displayPercentage% lebih tinggi vs awal periode';
+        ? '$displayPercentage% ${AppStrings.savingsVsStart}'
+        : '$displayPercentage% ${AppStrings.higherVsStart}';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -530,7 +529,7 @@ class _TotalDaysCard extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            'Hari Dipantau',
+            AppStrings.monitoredDays,
             style: AppTextStyles.bodySm.copyWith(
               color: AppColors.onSecondary.withOpacity(0.8),
             ),

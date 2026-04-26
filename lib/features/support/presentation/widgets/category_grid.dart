@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/features/support/domain/entities/support_category.dart';
 
@@ -93,27 +94,39 @@ class _CategoryCardState extends State<_CategoryCard>
     super.dispose();
   }
 
-  IconData _getIcon(String name) {
-    switch (name) {
-      case 'receipt_long':
+  IconData _getIcon(String categoryId) {
+    switch (categoryId) {
+      case 'billing':
         return Icons.receipt_long;
-      case 'build':
+      case 'technical':
         return Icons.build;
-      case 'person':
+      case 'account':
         return Icons.person;
-      case 'help_center':
+      case 'faq':
         return Icons.help_center;
       default:
         return Icons.category;
     }
   }
 
+  List<Color> _getGradientColors(String categoryId) {
+    switch (categoryId) {
+      case 'billing':
+        return const [AppColors.categoryBillingStart, AppColors.categoryBillingEnd];
+      case 'technical':
+        return const [AppColors.categoryTechnicalStart, AppColors.categoryTechnicalEnd];
+      case 'account':
+        return const [AppColors.categoryAccountStart, AppColors.categoryAccountEnd];
+      case 'faq':
+        return const [AppColors.categoryFaqStart, AppColors.categoryFaqEnd];
+      default:
+        return [AppColors.primary, AppColors.primaryContainer];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colors = widget.category.gradientColors;
-    final gradientColors = colors.isNotEmpty
-        ? [colors[0], colors.length > 1 ? colors[1] : colors[0]]
-        : [AppColors.primary, AppColors.primaryContainer];
+    final gradientColors = _getGradientColors(widget.category.id);
 
     return GestureDetector(
       onTapDown: (_) {
@@ -135,7 +148,7 @@ class _CategoryCardState extends State<_CategoryCard>
             duration: const Duration(seconds: 1),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             ),
           ),
         );
@@ -155,7 +168,7 @@ class _CategoryCardState extends State<_CategoryCard>
               end: Alignment.bottomRight,
               colors: gradientColors,
             ),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLg),
             boxShadow: [
               BoxShadow(
                 color: gradientColors[0].withOpacity(0.3),
@@ -165,7 +178,7 @@ class _CategoryCardState extends State<_CategoryCard>
             ],
           ),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSizes.spacingLg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -178,12 +191,12 @@ class _CategoryCardState extends State<_CategoryCard>
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(_isPressed ? 0.25 : 0.18),
+                        color: AppColors.white20,
                         shape: BoxShape.circle,
                         boxShadow: _isPressed
                             ? [
                                 BoxShadow(
-                                  color: Colors.white.withOpacity(0.2),
+                                  color: AppColors.white20,
                                   blurRadius: 12,
                                   spreadRadius: 2,
                                 ),
@@ -191,7 +204,7 @@ class _CategoryCardState extends State<_CategoryCard>
                             : null,
                       ),
                       child: Icon(
-                        _getIcon(widget.category.iconName),
+                        _getIcon(widget.category.id),
                         color: Colors.white,
                         size: 22,
                       ),
@@ -200,7 +213,7 @@ class _CategoryCardState extends State<_CategoryCard>
                       width: 28,
                       height: 28,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.15),
+                        color: AppColors.white15,
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -227,7 +240,7 @@ class _CategoryCardState extends State<_CategoryCard>
                 Text(
                   widget.category.description,
                   style: AppTextStyles.bodySm.copyWith(
-                    color: Colors.white.withOpacity(0.75),
+                    color: AppColors.onSecondary75,
                     fontSize: 11,
                     height: 1.3,
                   ),

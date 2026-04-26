@@ -5,8 +5,10 @@ import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/widgets/app_sliver_app_bar.dart';
+import 'package:water_app/core/widgets/error_retry_view.dart';
 import 'package:water_app/core/widgets/loading_indicator.dart';
-import 'package:water_app/features/profile/domain/entities/user_profile.dart';
+import 'package:water_app/features/auth/domain/entities/user.dart';
+import 'package:water_app/features/profile/domain/entities/customer_profile.dart';
 import 'package:water_app/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:water_app/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:water_app/features/profile/presentation/widgets/settings_card.dart';
@@ -33,42 +35,50 @@ class _ProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocBuilder<ProfileCubit, ProfileState>(
-        builder: (context, state) {
-          if (state.status == ProfileStatus.loading) {
+        builder: (context, profileState) {
+          if (profileState.status == ProfileStatus.loading) {
             return const Center(child: LoadingIndicator());
           }
-          if (state.status == ProfileStatus.error) {
-            return Center(
-              child: Text(
-                state.errorMessage ?? AppStrings.errorGeneric,
-                style: AppTextStyles.bodyMd,
-              ),
+          if (profileState.status == ProfileStatus.error) {
+            return ErrorRetryView(
+              message: profileState.errorMessage ?? AppStrings.errorGeneric,
+              onRetry: () => context.read<ProfileCubit>().loadProfile(),
             );
           }
 
-          final profile = state.profile;
-          if (profile == null) return const SizedBox.shrink();
+          final customerProfile = profileState.profile;
+          if (customerProfile == null) return const SizedBox.shrink();
 
-          return CustomScrollView(
-            slivers: [
-              const AppSliverAppBar(showAvatar: false),
-              SliverPadding(
-                padding: const EdgeInsets.all(16),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate([
-                    // Profile Header
-                    _ProfileHeader(profile: profile),
-                    const SizedBox(height: 24),
-                    // Settings Grid
-                    _SettingsGrid(),
-                    const SizedBox(height: 16),
-                    // Logout Button
-                    _LogoutButton(),
-                    const SizedBox(height: 100),
-                  ]),
-                ),
-              ),
-            ],
+          return BlocBuilder<AuthCubit, AuthState>(
+            builder: (context, authState) {
+              final user = authState.user;
+              if (user == null) return const SizedBox.shrink();
+
+              return CustomScrollView(
+                slivers: [
+                  const AppSliverAppBar(showAvatar: false),
+                  SliverPadding(
+                    padding: const EdgeInsets.all(16),
+                    sliver: SliverList(
+                      delegate: SliverChildListDelegate([
+                        // Profile Header
+                        _ProfileHeader(
+                          user: user,
+                          customerProfile: customerProfile,
+                        ),
+                        const SizedBox(height: 24),
+                        // Settings Grid
+                        const _SettingsGrid(),
+                        const SizedBox(height: 16),
+                        // Logout Button
+                        const _LogoutButton(),
+                        const SizedBox(height: 100),
+                      ]),
+                    ),
+                  ),
+                ],
+              );
+            },
           );
         },
       ),
@@ -77,9 +87,13 @@ class _ProfileView extends StatelessWidget {
 }
 
 class _ProfileHeader extends StatelessWidget {
-  final UserProfile profile;
+  final User user;
+  final CustomerProfile customerProfile;
 
-  const _ProfileHeader({required this.profile});
+  const _ProfileHeader({
+    required this.user,
+    required this.customerProfile,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -102,10 +116,10 @@ class _ProfileHeader extends StatelessWidget {
         children: [
           // Water Wave Banner
           WaterWaveBanner(
-            customerNumber: profile.customerNumber,
-            address: profile.address,
-            lastBillAmount: profile.lastBillAmount,
-            lastBillPeriod: profile.lastBillPeriod,
+            customerNumber: customerProfile.customerNumber,
+            address: customerProfile.address,
+            lastBillAmount: customerProfile.lastBillAmount,
+            lastBillDate: customerProfile.lastBillDate,
           ),
           // Avatar (overlaps banner)
           Transform.translate(
@@ -119,7 +133,7 @@ class _ProfileHeader extends StatelessWidget {
                     radius: 44,
                     backgroundColor: AppColors.primaryContainer,
                     child: Text(
-                      profile.name.substring(0, 1),
+                      user.name.substring(0, 1),
                       style: AppTextStyles.h1.copyWith(
                         color: AppColors.onPrimaryContainer,
                       ),
@@ -156,13 +170,13 @@ class _ProfileHeader extends StatelessWidget {
               children: [
                 // Name
                 Text(
-                  profile.name,
+                  user.name,
                   style: AppTextStyles.h1.copyWith(fontSize: 24),
                 ),
                 const SizedBox(height: 4),
                 // Email & Phone
                 Text(
-                  '${profile.email} • ${profile.phone}',
+                  '${user.email} • ${user.phone}',
                   style: AppTextStyles.bodyMd.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -208,6 +222,8 @@ class _ProfileHeader extends StatelessWidget {
 }
 
 class _SettingsGrid extends StatelessWidget {
+  const _SettingsGrid();
+
   @override
   Widget build(BuildContext context) {
     final items = [
@@ -254,6 +270,8 @@ class _SettingsGrid extends StatelessWidget {
 }
 
 class _LogoutButton extends StatelessWidget {
+  const _LogoutButton();
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(

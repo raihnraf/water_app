@@ -75,4 +75,52 @@ class AppColors {
   static const Color darkOnSurface = Color(0xFFebf1ff);
   static const Color darkBackground = Color(0xFF111c2c);
   static const Color darkSurfaceContainer = Color(0xFF263142);
+
+  // Pre-computed alpha variants (eliminates runtime withOpacity calls)
+  static const Color surface90 = Color(0xE6f9f9ff);
+  static const Color surface95 = Color(0xF2f9f9ff);
+  static const Color surfaceContainerHighest50 = Color(0x80d8e3fa);
+  static const Color outlineVariant50 = Color(0x80c3c6d1);
+  static const Color outlineVariant40 = Color(0x66c3c6d1);
+  static const Color outlineVariant30 = Color(0x4dc3c6d1);
+  static const Color outlineVariant20 = Color(0x33c3c6d1);
+  static const Color outlineVariant15 = Color(0x26c3c6d1);
+  static const Color outlineVariant12 = Color(0x1fc3c6d1);
+  static const Color primaryContainer15 = Color(0x26003366);
+  static const Color primaryContainer10 = Color(0x1a003366);
+  static const Color primaryContainer08 = Color(0x14003366);
+  static const Color primaryContainer05 = Color(0x0d003366);
+  static const Color primaryContainer04 = Color(0x0a003366);
+  static const Color errorContainer30 = Color(0x4dffdad6);
+  static const Color errorContainer20 = Color(0x33ffdad6);
+  static const Color secondaryContainer30 = Color(0x4d56f5f8);
+  static const Color secondaryContainer20 = Color(0x3356f5f8);
+  static const Color secondaryFixed40 = Color(0x665af8fb);
+  static const Color secondaryFixed25 = Color(0x405af8fb);
+  static const Color onPrimary25 = Color(0x40ffffff);
+  static const Color onPrimary15 = Color(0x26ffffff);
+  static const Color onPrimary10 = Color(0x1affffff);
+  static const Color onPrimaryFixed50 = Color(0x80d5e3ff);
+  static const Color primaryFixed50 = Color(0x80d5e3ff);
+  static const Color onSecondary80 = Color(0xccffffff);
+  static const Color onSecondary75 = Color(0xbfffffff);
+  static const Color onSecondary15 = Color(0x26ffffff);
+  static const Color onSecondaryFixed85 = Color(0xd9ffffff);
+  static const Color onSecondaryFixed75 = Color(0xbfffffff);
+  static const Color onSecondaryFixed70 = Color(0xb3ffffff);
+  static const Color white20 = Color(0x33ffffff);
+  static const Color white15 = Color(0x26ffffff);
+  static const Color white12 = Color(0x1fffffff);
+  static const Color white10 = Color(0x1affffff);
+  static const Color white08 = Color(0x14ffffff);
+
+  // Category theme gradients
+  static const Color categoryBillingStart = Color(0xFF0066CC);
+  static const Color categoryBillingEnd = Color(0xFF003366);
+  static const Color categoryTechnicalStart = Color(0xFF00BFA6);
+  static const Color categoryTechnicalEnd = Color(0xFF00696B);
+  static const Color categoryAccountStart = Color(0xFFFFA726);
+  static const Color categoryAccountEnd = Color(0xFFE65C00);
+  static const Color categoryFaqStart = Color(0xFF7C4DFF);
+  static const Color categoryFaqEnd = Color(0xFF4A148C);
 }

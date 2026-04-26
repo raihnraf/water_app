@@ -1,42 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/decorative_blob.dart';
 
 class ContactSupportSection extends StatelessWidget {
   const ContactSupportSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.primaryContainer,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primaryContainer.withOpacity(0.15),
-            blurRadius: 30,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          // Decorative orb
-          Positioned(
-            top: -60,
-            right: -60,
-            child: Container(
-              width: 160,
-              height: 160,
-              decoration: BoxDecoration(
-                color: AppColors.secondary.withOpacity(0.2),
-                shape: BoxShape.circle,
+    return Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(AppSizes.spacingXl),
+          decoration: BoxDecoration(
+            color: AppColors.primaryContainer,
+            borderRadius: BorderRadius.circular(AppSizes.radiusLg),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primaryContainer15,
+                blurRadius: 30,
+                offset: const Offset(0, 8),
               ),
-            ),
+            ],
           ),
-          Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -68,7 +57,7 @@ class ContactSupportSection extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
                         ),
                       ),
                     ),
@@ -94,7 +83,7 @@ class ContactSupportSection extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
                         ),
                       ),
                     ),
@@ -103,8 +92,17 @@ class ContactSupportSection extends StatelessWidget {
               ),
             ],
           ),
-        ],
-      ),
+        ),
+        // Decorative orb
+        const Positioned(
+          top: -60,
+          right: -60,
+          child: DecorativeBlob(
+            color: AppColors.secondaryContainer20,
+            size: 160,
+          ),
+        ),
+      ],
     );
   }
 }

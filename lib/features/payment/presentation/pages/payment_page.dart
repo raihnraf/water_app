@@ -6,9 +6,11 @@ import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
 import 'package:water_app/core/widgets/app_sliver_app_bar.dart';
+import 'package:water_app/core/widgets/error_retry_view.dart';
 import 'package:water_app/core/widgets/loading_indicator.dart';
 import 'package:water_app/features/payment/presentation/bloc/payment_cubit.dart';
 import 'package:water_app/features/payment/presentation/bloc/payment_state.dart';
+import 'package:water_app/features/payment/domain/entities/bill.dart';
 import 'package:water_app/features/payment/presentation/widgets/qris_bottom_sheet.dart';
 import 'package:water_app/injection_container.dart';
 
@@ -104,11 +106,9 @@ class _PaymentView extends StatelessWidget {
                       );
                     }
                     if (state.status == PaymentStatus.error) {
-                      return Center(
-                        child: Text(
-                          state.errorMessage ?? AppStrings.errorGeneric,
-                          style: AppTextStyles.bodyMd,
-                        ),
+                      return ErrorRetryView(
+                        message: state.errorMessage ?? AppStrings.errorGeneric,
+                        onRetry: () => context.read<PaymentCubit>().loadBill(),
                       );
                     }
                     final bill = state.bill;
@@ -149,7 +149,7 @@ class _PaymentView extends StatelessWidget {
                                   )
                                 : const Icon(Icons.qr_code, size: 20),
                             label: Text(
-                              state.isPaying ? 'Memproses...' : AppStrings.payNow,
+                              state.isPaying ? AppStrings.processing : AppStrings.payNow,
                               style: AppTextStyles.button.copyWith(
                                 color: AppColors.onSecondary,
                               ),
@@ -171,7 +171,7 @@ class _PaymentView extends StatelessWidget {
 }
 
 class _BillSummaryCard extends StatelessWidget {
-  final dynamic bill;
+  final Bill bill;
 
   const _BillSummaryCard({required this.bill});
 

@@ -14,11 +14,12 @@ import 'package:water_app/injection_container.dart';
 import 'package:water_app/routing/app_routes.dart';
 
 class AppRouter {
-  static final _rootNavigatorKey = GlobalKey<NavigatorState>();
+  static final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
   static final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutes.login,
+    errorBuilder: (context, state) => _NotFoundScreen(error: state.error),
     redirect: (context, state) {
       final authCubit = sl<AuthCubit>();
       final isAuth = authCubit.state.status == AuthStatus.authenticated;
@@ -101,11 +102,11 @@ class _ScaffoldWithNavBar extends StatelessWidget {
       body: navigationShell,
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: AppColors.surface.withOpacity(0.95),
+          color: AppColors.surface95,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryContainer.withOpacity(0.08),
+              color: AppColors.primaryContainer08,
               blurRadius: 20,
               offset: const Offset(0, -4),
             ),
@@ -120,7 +121,7 @@ class _ScaffoldWithNavBar extends StatelessWidget {
               initialLocation: index == navigationShell.currentIndex,
             ),
             type: BottomNavigationBarType.fixed,
-            backgroundColor: AppColors.surface.withOpacity(0.95),
+            backgroundColor: AppColors.surface95,
             selectedItemColor: AppColors.secondary,
             unselectedItemColor: AppColors.outline,
             selectedLabelStyle: const TextStyle(
@@ -160,6 +161,47 @@ class _ScaffoldWithNavBar extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 404 Not Found screen for invalid routes.
+class _NotFoundScreen extends StatelessWidget {
+  final Exception? error;
+
+  const _NotFoundScreen({this.error});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.error_outline,
+              size: 64,
+              color: Colors.grey,
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Page Not Found',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              error?.toString() ?? 'The requested page could not be found.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.grey),
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Go Back'),
+            ),
+          ],
         ),
       ),
     );

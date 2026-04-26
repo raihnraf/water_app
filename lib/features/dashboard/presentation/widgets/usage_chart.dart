@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
 import 'package:water_app/features/dashboard/domain/entities/usage_data.dart';
@@ -28,7 +29,7 @@ class UsageChart extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Tren Konsumsi',
+                    AppStrings.consumptionTrends,
                     style: AppTextStyles.h3.copyWith(
                       color: AppColors.onSurface,
                       fontSize: 16,
@@ -37,8 +38,8 @@ class UsageChart extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     isMonthly
-                        ? 'Pemakaian per bulan (2026)'
-                        : 'Pemakaian harian (m³)',
+                        ? AppStrings.consumptionTrendsSubtitle
+                        : AppStrings.dailyUsageSubtitle,
                     style: AppTextStyles.bodySm.copyWith(fontSize: 12),
                   ),
                 ],
@@ -63,7 +64,7 @@ class UsageChart extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Pemakaian',
+                    AppStrings.usage,
                     style: AppTextStyles.bodySm.copyWith(
                       fontWeight: FontWeight.w500,
                       fontSize: 12,

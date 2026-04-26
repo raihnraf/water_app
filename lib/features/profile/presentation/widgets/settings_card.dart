@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/app_card.dart';
 
 class SettingsItem {
   final IconData icon;
@@ -25,33 +26,18 @@ class SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.outlineVariant.withOpacity(0.3),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primaryContainer.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+    return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: AppSizes.settingsIconContainer,
+            height: AppSizes.settingsIconContainer,
             decoration: BoxDecoration(
               color: item.bgColor,
               shape: BoxShape.circle,
             ),
-            child: Icon(item.icon, color: item.iconColor, size: 20),
+            child: Icon(item.icon, color: item.iconColor, size: AppSizes.iconMd),
           ),
           const Spacer(),
           Text(

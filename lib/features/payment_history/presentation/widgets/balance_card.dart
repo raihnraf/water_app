@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
+import 'package:water_app/core/widgets/app_card.dart';
+import 'package:water_app/core/widgets/decorative_blob.dart';
 import 'package:water_app/features/payment_history/domain/entities/balance.dart';
 
 class BalanceCard extends StatelessWidget {
@@ -17,38 +20,13 @@ class BalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.outlineVariant.withOpacity(0.5),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primaryContainer.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          // Decorative blur
-          Positioned(
-            top: -40,
-            right: -40,
-            child: Container(
-              width: 128,
-              height: 128,
-              decoration: BoxDecoration(
-                color: AppColors.primaryFixed.withOpacity(0.2),
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-          Column(
+    return Stack(
+      children: [
+        AppCard(
+          padding: const EdgeInsets.all(AppSizes.spacingXl),
+          color: AppColors.surface,
+          borderOpacity: 0.5,
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -76,7 +54,7 @@ class BalanceCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        balance.dueDate,
+                        Helpers.formatDate(balance.dueDate),
                         style: AppTextStyles.bodySm.copyWith(
                           color: AppColors.error,
                           fontWeight: FontWeight.w600,
@@ -108,8 +86,17 @@ class BalanceCard extends StatelessWidget {
               ),
             ],
           ),
-        ],
-      ),
+        ),
+        // Decorative blur
+        const Positioned(
+          top: -40,
+          right: -40,
+          child: DecorativeBlob(
+            color: AppColors.primaryFixed50,
+            size: 128,
+          ),
+        ),
+      ],
     );
   }
 }

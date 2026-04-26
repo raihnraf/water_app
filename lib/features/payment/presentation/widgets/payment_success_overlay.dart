@@ -6,6 +6,7 @@ import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
+import 'package:water_app/core/widgets/decorative_blob.dart';
 import 'package:water_app/routing/app_routes.dart';
 
 class PaymentSuccessOverlay {
@@ -96,7 +97,7 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
             ),
             borderRadius: BorderRadius.circular(AppSizes.radiusFull),
             border: Border.all(
-              color: Colors.white.withOpacity(0.1),
+              color: AppColors.white10,
             ),
           ),
           child: ClipRRect(
@@ -104,32 +105,20 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
             child: Stack(
               children: [
                 // Decorative ambient background elements
-                Positioned(
+                const DecorativeBlob(
+                  color: AppColors.secondaryContainer20,
+                  size: 200,
                   top: -60,
                   right: -60,
-                  child: Container(
-                    width: 200,
-                    height: 200,
-                    decoration: BoxDecoration(
-                      color: AppColors.secondary.withOpacity(0.2),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
                 ),
-                Positioned(
+                const DecorativeBlob(
+                  color: AppColors.primaryFixedDim,
+                  size: 160,
                   bottom: -40,
                   left: -40,
-                  child: Container(
-                    width: 160,
-                    height: 160,
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryFixedDim.withOpacity(0.15),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
                 ),
                 Padding(
-                      padding: const EdgeInsets.all(AppSizes.spacing2xl),
+                  padding: const EdgeInsets.all(AppSizes.spacing2xl),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -142,7 +131,7 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.secondary.withOpacity(0.3),
+                              color: AppColors.secondaryContainer30,
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
@@ -175,10 +164,10 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                         width: double.infinity,
                         padding: const EdgeInsets.all(AppSizes.spacingXl),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.1),
+                          color: AppColors.white10,
                           borderRadius: BorderRadius.circular(AppSizes.radiusXl),
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.15),
+                            color: AppColors.white15,
                           ),
                         ),
                         child: Column(
@@ -201,7 +190,7 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                               ],
                             ),
                             Divider(
-                              color: Colors.white.withOpacity(0.15),
+                              color: AppColors.white15,
                               height: AppSizes.spacingXl,
                             ),
                             _ReceiptRow(

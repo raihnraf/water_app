@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/utils/result.dart';
 import 'package:water_app/features/payment_history/domain/entities/balance.dart';
 import 'package:water_app/features/payment_history/domain/entities/transaction.dart';
@@ -13,8 +14,10 @@ class PaymentHistoryCubit extends Cubit<PaymentHistoryState> {
   Future<void> loadPaymentHistory() async {
     emit(state.copyWith(status: PaymentHistoryStatus.loading));
 
-    final balanceResult = await _repository.getCurrentBalance();
-    final transactionsResult = await _repository.getTransactions();
+    final (balanceResult, transactionsResult) = await (
+      _repository.getCurrentBalance(),
+      _repository.getTransactions(),
+    ).wait;
 
     switch (balanceResult) {
       case Success<Balance>():
@@ -36,7 +39,7 @@ class PaymentHistoryCubit extends Cubit<PaymentHistoryState> {
   void _emitError() {
     emit(state.copyWith(
       status: PaymentHistoryStatus.error,
-      errorMessage: 'Gagal memuat riwayat pembayaran',
+      errorMessage: AppStrings.loadPaymentHistoryFailed,
     ));
   }
 }

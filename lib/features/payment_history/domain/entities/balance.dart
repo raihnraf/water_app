@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class Balance extends Equatable {
   final double currentBalance;
-  final String dueDate;
+  final DateTime dueDate;
   final bool isOverdue;
 
   const Balance({

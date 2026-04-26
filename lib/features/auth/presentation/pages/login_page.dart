@@ -3,8 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/app_card.dart';
+import 'package:water_app/core/widgets/decorative_blob.dart';
 import 'package:water_app/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:water_app/routing/app_routes.dart';
 
@@ -48,29 +51,17 @@ class _LoginView extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             // Background gradient blobs
-            Positioned(
+            const DecorativeBlob(
+              color: AppColors.secondaryContainer20,
+              size: 384,
               top: -160,
               right: -160,
-              child: Container(
-                width: 384,
-                height: 384,
-                decoration: BoxDecoration(
-                  color: AppColors.secondaryContainer.withOpacity(0.2),
-                  shape: BoxShape.circle,
-                ),
-              ),
             ),
-            Positioned(
+            const DecorativeBlob(
+              color: AppColors.primaryContainer10,
+              size: 384,
               bottom: -160,
               left: -160,
-              child: Container(
-                width: 384,
-                height: 384,
-                decoration: BoxDecoration(
-                  color: AppColors.primaryContainer.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-              ),
             ),
             // Top gradient
             Positioned(
@@ -111,10 +102,10 @@ class _LoginView extends StatelessWidget {
                         height: 80,
                         decoration: BoxDecoration(
                           color: AppColors.primaryContainer,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primaryContainer.withOpacity(0.15),
+                              color: AppColors.primaryContainer15,
                               blurRadius: 30,
                               offset: const Offset(0, 8),
                             ),
@@ -144,23 +135,7 @@ class _LoginView extends StatelessWidget {
                       ),
                       const SizedBox(height: 48),
                       // Card
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceContainerLowest,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: AppColors.outlineVariant.withOpacity(0.3),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primaryContainer.withOpacity(0.08),
-                              blurRadius: 20,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
+                      AppCard(
                         child: Column(
                           children: [
                             // Phone button
@@ -170,13 +145,14 @@ class _LoginView extends StatelessWidget {
                                 builder: (context, state) {
                                   final isLoading = state.status == AuthStatus.loading;
                                   return ElevatedButton.icon(
+                                    key: const ValueKey('phoneLoginButton'),
                                     onPressed: isLoading ? null : () => _onLogin(context),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: AppColors.primaryContainer,
                                       foregroundColor: AppColors.onPrimary,
                                       padding: const EdgeInsets.symmetric(vertical: 14),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
+                                        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
                                       ),
                                       elevation: 0,
                                     ),
@@ -191,7 +167,7 @@ class _LoginView extends StatelessWidget {
                                           )
                                         : const Icon(Icons.phone_iphone, size: 20),
                                     label: Text(
-                                      isLoading ? 'Memproses...' : AppStrings.continueWithPhone,
+                                      isLoading ? AppStrings.processing : AppStrings.continueWithPhone,
                                       style: AppTextStyles.button,
                                     ),
                                   );
@@ -204,7 +180,7 @@ class _LoginView extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: Divider(
-                                    color: AppColors.outlineVariant.withOpacity(0.4),
+                                    color: AppColors.outlineVariant40,
                                   ),
                                 ),
                                 Padding(
@@ -216,7 +192,7 @@ class _LoginView extends StatelessWidget {
                                 ),
                                 Expanded(
                                   child: Divider(
-                                    color: AppColors.outlineVariant.withOpacity(0.4),
+                                    color: AppColors.outlineVariant40,
                                   ),
                                 ),
                               ],
@@ -227,6 +203,7 @@ class _LoginView extends StatelessWidget {
                               builder: (context, state) {
                                 final isLoading = state.status == AuthStatus.loading;
                                 return _SocialButton(
+                                  key: const ValueKey('whatsappLoginButton'),
                                   icon: Image.asset(
                                     'assets/images/whatsapp_logo.png',
                                     width: 24,
@@ -243,6 +220,7 @@ class _LoginView extends StatelessWidget {
                               builder: (context, state) {
                                 final isLoading = state.status == AuthStatus.loading;
                                 return _SocialButton(
+                                  key: const ValueKey('googleLoginButton'),
                                   icon: Image.asset(
                                     'assets/images/google_g.png',
                                     width: 24,
@@ -308,6 +286,7 @@ class _SocialButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   const _SocialButton({
+    super.key,
     required this.icon,
     required this.label,
     required this.onPressed,
@@ -323,11 +302,11 @@ class _SocialButton extends StatelessWidget {
           foregroundColor: AppColors.onSurface,
           backgroundColor: AppColors.surfaceContainerLowest,
           side: BorderSide(
-            color: AppColors.outlineVariant.withOpacity(0.5),
+            color: AppColors.outlineVariant50,
           ),
           padding: const EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
           ),
         ),
         icon: icon,

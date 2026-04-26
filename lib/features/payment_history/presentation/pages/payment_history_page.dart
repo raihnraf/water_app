@@ -5,6 +5,7 @@ import 'package:water_app/injection_container.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/error_retry_view.dart';
 import 'package:water_app/core/widgets/main_app_bar.dart';
 import 'package:water_app/features/payment_history/presentation/bloc/payment_history_cubit.dart';
 import 'package:water_app/features/payment_history/presentation/bloc/payment_history_state.dart';
@@ -38,11 +39,9 @@ class _PaymentHistoryView extends StatelessWidget {
           }
 
           if (state.status == PaymentHistoryStatus.error) {
-            return Center(
-              child: Text(
-                state.errorMessage ?? AppStrings.errorGeneric,
-                style: AppTextStyles.bodyMd,
-              ),
+            return ErrorRetryView(
+              message: state.errorMessage ?? AppStrings.errorGeneric,
+              onRetry: () => context.read<PaymentHistoryCubit>().loadPaymentHistory(),
             );
           }
 

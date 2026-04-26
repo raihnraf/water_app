@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:water_app/core/constants/app_assets.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
@@ -21,7 +20,7 @@ class AppSliverAppBar extends StatelessWidget {
     return SliverAppBar(
       pinned: true,
       floating: true,
-      backgroundColor: AppColors.surface.withOpacity(0.9),
+      backgroundColor: AppColors.surface90,
       surfaceTintColor: Colors.transparent,
       title: title ??
           Text(
@@ -39,17 +38,13 @@ class AppSliverAppBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: AppColors.outlineVariant.withOpacity(0.3),
+                    color: AppColors.outlineVariant30,
                   ),
                 ),
                 child: ClipOval(
-                  child: Image.network(
-                    AppAssets.defaultAvatarUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.person,
-                      color: AppColors.outline,
-                    ),
+                  child: const Icon(
+                    Icons.person,
+                    color: AppColors.outline,
                   ),
                 ),
               ),

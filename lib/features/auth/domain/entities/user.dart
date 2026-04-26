@@ -18,5 +18,12 @@ class User extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, name, email, phone, photoUrl, isVerified];
+  List<Object?> get props => [
+        id,
+        name,
+        email,
+        phone,
+        photoUrl,
+        isVerified,
+      ];
 }

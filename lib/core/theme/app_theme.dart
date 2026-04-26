@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 
 class AppTheme {
@@ -47,7 +48,7 @@ class AppTheme {
             textStyle: AppTextStyles.button,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             ),
             elevation: 0,
           ),
@@ -55,11 +56,11 @@ class AppTheme {
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.onSurface,
-            side: BorderSide(color: AppColors.outlineVariant.withOpacity(0.5)),
+            side: const BorderSide(color: AppColors.outlineVariant50),
             textStyle: AppTextStyles.button.copyWith(color: AppColors.onSurface),
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             ),
           ),
         ),
@@ -67,12 +68,12 @@ class AppTheme {
           color: AppColors.surfaceContainerLowest,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: AppColors.outlineVariant.withOpacity(0.3)),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLg),
+            side: const BorderSide(color: AppColors.outlineVariant30),
           ),
         ),
         appBarTheme: AppBarTheme(
-          backgroundColor: AppColors.surface.withOpacity(0.9),
+          backgroundColor: AppColors.surface90,
           foregroundColor: AppColors.primary,
           elevation: 0,
           centerTitle: true,
@@ -80,7 +81,7 @@ class AppTheme {
           surfaceTintColor: Colors.transparent,
         ),
         bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          backgroundColor: AppColors.surface.withOpacity(0.95),
+          backgroundColor: AppColors.surface95,
           selectedItemColor: AppColors.secondary,
           unselectedItemColor: AppColors.outline,
           type: BottomNavigationBarType.fixed,
@@ -92,20 +93,20 @@ class AppTheme {
           filled: true,
           fillColor: AppColors.surfaceContainerLow,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppColors.outlineVariant.withOpacity(0.3)),
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            borderSide: const BorderSide(color: AppColors.outlineVariant30),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppColors.outlineVariant.withOpacity(0.3)),
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            borderSide: const BorderSide(color: AppColors.outlineVariant30),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             borderSide: const BorderSide(color: AppColors.primaryContainer),
           ),
         ),
-        dividerTheme: DividerThemeData(
-          color: AppColors.outlineVariant.withOpacity(0.3),
+        dividerTheme: const DividerThemeData(
+          color: AppColors.outlineVariant30,
           thickness: 1,
         ),
       );
@@ -150,8 +151,8 @@ class AppTheme {
           color: AppColors.darkSurfaceContainer,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: AppColors.outlineVariant.withOpacity(0.2)),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLg),
+            side: const BorderSide(color: AppColors.outlineVariant20),
           ),
         ),
         appBarTheme: AppBarTheme(
@@ -169,6 +170,50 @@ class AppTheme {
           unselectedItemColor: AppColors.outline,
           type: BottomNavigationBarType.fixed,
           elevation: 0,
+        ),
+        // H-04: Added missing component themes for dark theme
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primaryContainer,
+            foregroundColor: AppColors.onPrimary,
+            textStyle: AppTextStyles.button,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            ),
+            elevation: 0,
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.darkOnSurface,
+            side: const BorderSide(color: AppColors.outlineVariant50),
+            textStyle: AppTextStyles.button.copyWith(color: AppColors.darkOnSurface),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            ),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: AppColors.darkSurfaceContainer,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            borderSide: const BorderSide(color: AppColors.outlineVariant30),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            borderSide: const BorderSide(color: AppColors.outlineVariant30),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+            borderSide: const BorderSide(color: AppColors.primaryContainer),
+          ),
+        ),
+        dividerTheme: const DividerThemeData(
+          color: AppColors.outlineVariant30,
+          thickness: 1,
         ),
       );
 }

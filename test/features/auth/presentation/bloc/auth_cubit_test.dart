@@ -13,10 +13,10 @@ void main() {
   late MockAuthRepository repository;
   late AuthCubit cubit;
 
-  const testUser = User(
+  final tUser = User(
     id: 'USR-001',
-    name: 'Rina Wulandari',
-    email: 'rina.wulandari@email.co.id',
+    name: 'Test User',
+    email: 'test@email.com',
     phone: '+62 812-9876-5432',
     isVerified: true,
   );
@@ -26,37 +26,34 @@ void main() {
     cubit = AuthCubit(repository);
   });
 
-  tearDown(() {
-    cubit.close();
-  });
-
   group('AuthCubit', () {
     test('initial state is unauthenticated', () {
-      expect(cubit.state.status, AuthStatus.unauthenticated);
-      expect(cubit.state.user, isNull);
+      expect(cubit.state, const AuthState(status: AuthStatus.unauthenticated));
     });
 
     blocTest<AuthCubit, AuthState>(
-      'emits [loading, authenticated] when login succeeds',
-      setUp: () {
-        when(() => repository.login(phone: any(named: 'phone')))
-            .thenAnswer((_) async => const Success(testUser));
+      'login emits loading then authenticated on success',
+      build: () {
+        when(() => repository.login(phone: any(named: 'phone'))).thenAnswer(
+          (_) async => Success(tUser),
+        );
+        return cubit;
       },
-      build: () => cubit,
       act: (cubit) => cubit.login(phone: '+62 812-9876-5432'),
       expect: () => [
         const AuthState(status: AuthStatus.loading),
-        const AuthState(status: AuthStatus.authenticated, user: testUser),
+        AuthState(status: AuthStatus.authenticated, user: tUser),
       ],
     );
 
     blocTest<AuthCubit, AuthState>(
-      'emits [loading, unauthenticated] when login fails',
-      setUp: () {
-        when(() => repository.login(phone: any(named: 'phone')))
-            .thenAnswer((_) async => Error<User>(const ServerFailure('Login failed')));
+      'login emits loading then unauthenticated on failure',
+      build: () {
+        when(() => repository.login(phone: any(named: 'phone'))).thenAnswer(
+          (_) async => const Error(ServerFailure('Login failed')),
+        );
+        return cubit;
       },
-      build: () => cubit,
       act: (cubit) => cubit.login(phone: '+62 812-9876-5432'),
       expect: () => [
         const AuthState(status: AuthStatus.loading),
@@ -65,43 +62,49 @@ void main() {
     );
 
     blocTest<AuthCubit, AuthState>(
-      'emits [loading, authenticated] when loginWithWhatsApp succeeds',
-      setUp: () {
-        when(() => repository.loginWithWhatsApp(phone: any(named: 'phone')))
-            .thenAnswer((_) async => const Success(testUser));
+      'loginWithWhatsApp emits loading then authenticated on success',
+      build: () {
+        when(() => repository.loginWithWhatsApp(phone: any(named: 'phone'))).thenAnswer(
+          (_) async => Success(tUser),
+        );
+        return cubit;
       },
-      build: () => cubit,
       act: (cubit) => cubit.loginWithWhatsApp(phone: '+62 812-9876-5432'),
       expect: () => [
         const AuthState(status: AuthStatus.loading),
-        const AuthState(status: AuthStatus.authenticated, user: testUser),
+        AuthState(status: AuthStatus.authenticated, user: tUser),
       ],
     );
 
     blocTest<AuthCubit, AuthState>(
-      'emits [loading, authenticated] when loginWithGoogle succeeds',
-      setUp: () {
-        when(() => repository.loginWithGoogle())
-            .thenAnswer((_) async => const Success(testUser));
+      'loginWithGoogle emits loading then authenticated on success',
+      build: () {
+        when(() => repository.loginWithGoogle()).thenAnswer(
+          (_) async => Success(tUser),
+        );
+        return cubit;
       },
-      build: () => cubit,
       act: (cubit) => cubit.loginWithGoogle(),
       expect: () => [
         const AuthState(status: AuthStatus.loading),
-        const AuthState(status: AuthStatus.authenticated, user: testUser),
+        AuthState(status: AuthStatus.authenticated, user: tUser),
       ],
     );
 
     blocTest<AuthCubit, AuthState>(
-      'emits [unauthenticated] when logout is called',
-      setUp: () {
+      'logout emits unauthenticated and clears user',
+      build: () {
         when(() => repository.logout()).thenAnswer((_) async {});
+        return cubit;
       },
-      build: () => cubit,
+      seed: () => AuthState(status: AuthStatus.authenticated, user: tUser),
       act: (cubit) => cubit.logout(),
       expect: () => [
         const AuthState(status: AuthStatus.unauthenticated),
       ],
+      verify: (_) {
+        verify(() => repository.logout()).called(1);
+      },
     );
   });
 }
