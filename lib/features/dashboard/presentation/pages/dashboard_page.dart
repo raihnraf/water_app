@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/utils/helpers.dart';
+import 'package:water_app/core/widgets/app_sliver_app_bar.dart';
 import 'package:water_app/core/widgets/loading_indicator.dart';
 import 'package:water_app/features/dashboard/presentation/bloc/dashboard_cubit.dart';
 import 'package:water_app/features/dashboard/presentation/bloc/dashboard_state.dart';
@@ -10,6 +13,7 @@ import 'package:water_app/features/dashboard/presentation/widgets/filter_chips.d
 import 'package:water_app/features/dashboard/domain/entities/usage_data.dart';
 import 'package:water_app/features/dashboard/presentation/widgets/usage_chart.dart';
 import 'package:water_app/injection_container.dart';
+import 'package:intl/intl.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -31,55 +35,20 @@ class _DashboardView extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            pinned: true,
-            floating: true,
-            backgroundColor: AppColors.surface.withOpacity(0.9),
-            surfaceTintColor: Colors.transparent,
-            title: Text(
-              AppStrings.appName,
-              style: AppTextStyles.h3.copyWith(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            centerTitle: true,
-            leading: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.outlineVariant.withOpacity(0.3),
-                  ),
-                ),
-                child: ClipOval(
-                  child: Image.network(
-                    'https://i.pravatar.cc/150?img=5',
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.person,
-                      color: AppColors.outline,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            leadingWidth: 56,
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.notifications_outlined),
-                color: AppColors.primary,
-                onPressed: () {},
-              ),
-            ],
-          ),
+          const AppSliverAppBar(),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                // Header Section
-                _buildHeaderSection(),
+                // Header Section (now reactive via BlocBuilder)
+                BlocBuilder<DashboardCubit, DashboardState>(
+                  builder: (context, state) {
+                    if (state.isLoading) {
+                      return _buildLoadingHeader();
+                    }
+                    return _buildHeaderSection(state);
+                  },
+                ),
                 const SizedBox(height: 16),
                 BlocBuilder<DashboardCubit, DashboardState>(
                   builder: (context, state) {
@@ -120,7 +89,52 @@ class _DashboardView extends StatelessWidget {
     );
   }
 
-  Widget _buildHeaderSection() {
+  Widget _buildLoadingHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Align(
+          alignment: Alignment.centerRight,
+          child: FilterChips(),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          height: 180,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                AppColors.primary,
+                AppColors.primaryContainer,
+              ],
+            ),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: const Center(child: LoadingIndicator()),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildHeaderSection(DashboardState state) {
+    final data = state.data;
+    final totalUsage = data.fold<double>(0, (sum, item) => sum + item.usage);
+    final totalCost = data.fold<double>(0, (sum, item) => sum + item.cost);
+    final currentPeriod = data.isNotEmpty
+        ? DateFormat('MMM yyyy', 'id_ID').format(data.last.date)
+        : '—';
+
+    double? savingsPercentage;
+    if (data.length >= 2) {
+      final firstUsage = data.first.usage;
+      final lastUsage = data.last.usage;
+      if (firstUsage > 0) {
+        savingsPercentage = ((lastUsage - firstUsage) / firstUsage) * 100;
+      }
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -200,7 +214,7 @@ class _DashboardView extends StatelessWidget {
                         const Icon(Icons.calendar_today, size: 12, color: AppColors.secondaryFixed),
                         const SizedBox(width: 4),
                         Text(
-                          'Apr 2026',
+                          currentPeriod,
                           style: AppTextStyles.labelCaps.copyWith(
                             color: AppColors.secondaryFixed,
                             fontSize: 11,
@@ -219,10 +233,10 @@ class _DashboardView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '9,9',
+                          Helpers.formatNumber(totalUsage),
                           style: AppTextStyles.h1.copyWith(
                             color: AppColors.onPrimary,
-                            fontSize: 36,
+                            fontSize: AppSizes.fontSizeDisplay,
                             height: 1,
                           ),
                         ),
@@ -237,8 +251,8 @@ class _DashboardView extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    width: 1,
-                    height: 48,
+                    width: AppSizes.dividerThickness,
+                    height: AppSizes.dividerHeight,
                     color: AppColors.onPrimary.withOpacity(0.15),
                   ),
                   const SizedBox(width: 16),
@@ -247,10 +261,10 @@ class _DashboardView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Rp 84.150',
+                          Helpers.formatCurrency(totalCost),
                           style: AppTextStyles.h2.copyWith(
                             color: AppColors.onPrimary,
-                            fontSize: 22,
+                            fontSize: AppSizes.fontSizeHeadline,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -258,7 +272,7 @@ class _DashboardView extends StatelessWidget {
                           AppStrings.estimatedBill,
                           style: AppTextStyles.bodySm.copyWith(
                             color: AppColors.onPrimary.withOpacity(0.7),
-                            fontSize: 12,
+                            fontSize: AppSizes.fontSizeCaption,
                           ),
                         ),
                       ],
@@ -267,30 +281,67 @@ class _DashboardView extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: AppColors.onPrimary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.trending_down, size: 14, color: AppColors.secondaryFixed),
-                    const SizedBox(width: 4),
-                    Text(
-                      '12% lebih hemat vs bulan lalu',
-                      style: AppTextStyles.labelCaps.copyWith(
-                        color: AppColors.secondaryFixed,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              _buildSavingsIndicator(savingsPercentage),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildSavingsIndicator(double? percentage) {
+    if (percentage == null) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: AppColors.onPrimary.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.info_outline, size: 14, color: AppColors.secondaryFixed),
+            const SizedBox(width: 4),
+            Text(
+              'Data belum cukup untuk perbandingan',
+              style: AppTextStyles.labelCaps.copyWith(
+                color: AppColors.secondaryFixed,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final isSaving = percentage < 0;
+    final displayPercentage = percentage.abs().toStringAsFixed(0);
+    final message = isSaving
+        ? '$displayPercentage% lebih hemat vs awal periode'
+        : '$displayPercentage% lebih tinggi vs awal periode';
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.onPrimary.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            isSaving ? Icons.trending_down : Icons.trending_up,
+            size: 14,
+            color: AppColors.secondaryFixed,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            message,
+            style: AppTextStyles.labelCaps.copyWith(
+              color: AppColors.secondaryFixed,
+              fontSize: 11,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

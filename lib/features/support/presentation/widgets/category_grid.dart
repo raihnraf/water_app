@@ -112,7 +112,7 @@ class _CategoryCardState extends State<_CategoryCard>
   Widget build(BuildContext context) {
     final colors = widget.category.gradientColors;
     final gradientColors = colors.isNotEmpty
-        ? [Color(colors[0]), colors.length > 1 ? Color(colors[1]) : Color(colors[0])]
+        ? [colors[0], colors.length > 1 ? colors[1] : colors[0]]
         : [AppColors.primary, AppColors.primaryContainer];
 
     return GestureDetector(

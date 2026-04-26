@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:water_app/core/constants/app_assets.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
@@ -49,7 +50,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           child: ClipOval(
             child: Image.network(
-              'https://i.pravatar.cc/150?img=5',
+              AppAssets.defaultAvatarUrl,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) => const Icon(
                 Icons.person,

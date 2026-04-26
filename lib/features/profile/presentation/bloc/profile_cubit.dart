@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:water_app/core/utils/result.dart';
 import 'package:water_app/features/profile/domain/entities/user_profile.dart';
+import 'package:water_app/features/profile/domain/repositories/profile_repository.dart';
 
 enum ProfileStatus { initial, loading, success, error }
 
@@ -17,41 +19,42 @@ class ProfileState extends Equatable {
 
   ProfileState copyWith({
     ProfileStatus? status,
-    UserProfile? profile,
-    String? errorMessage,
+    Object? profile = _sentinel,
+    Object? errorMessage = _sentinel,
   }) {
     return ProfileState(
       status: status ?? this.status,
-      profile: profile ?? this.profile,
-      errorMessage: errorMessage,
+      profile: profile == _sentinel ? this.profile : profile as UserProfile?,
+      errorMessage:
+          errorMessage == _sentinel ? this.errorMessage : errorMessage as String?,
     );
   }
+
+  static const _sentinel = Object();
 
   @override
   List<Object?> get props => [status, profile, errorMessage];
 }
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit() : super(const ProfileState());
+  final ProfileRepository _repository;
+
+  ProfileCubit(this._repository) : super(const ProfileState());
 
   Future<void> loadProfile() async {
     emit(state.copyWith(status: ProfileStatus.loading));
-    await Future.delayed(const Duration(milliseconds: 600));
-    emit(
-      state.copyWith(
-        status: ProfileStatus.success,
-        profile: const UserProfile(
-          id: 'USR-001',
-          name: 'Rini Wulandari',
-          email: 'rini.wulandari@email.co.id',
-          phone: '+62 812-9876-5432',
-          isVerified: true,
-          customerNumber: 'PEL-2024-00123',
-          address: 'Jl. Merdeka No. 45, Bandung',
-          lastBillAmount: 'Rp185.000',
-          lastBillPeriod: 'Mar 2026',
-        ),
-      ),
-    );
+    final result = await _repository.getProfile();
+    switch (result) {
+      case Success<UserProfile>():
+        emit(state.copyWith(
+          status: ProfileStatus.success,
+          profile: result.data,
+        ));
+      case Error<UserProfile>():
+        emit(state.copyWith(
+          status: ProfileStatus.error,
+          errorMessage: result.failure.message,
+        ));
+    }
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:water_app/core/utils/result.dart';
 import 'package:water_app/features/payment/domain/entities/bill.dart';
@@ -23,16 +25,33 @@ class PaymentCubit extends Cubit<PaymentState> {
     }
   }
 
-  Future<bool> pay() async {
-    if (state.bill == null) return false;
+  Future<void> pay() async {
+    if (state.bill == null) return;
     emit(state.copyWith(isPaying: true));
     final result = await _repository.processPayment(state.bill!.id);
-    emit(state.copyWith(isPaying: false));
     switch (result) {
       case Success<bool>():
-        return result.data;
+        final refNumber = _generateReferenceNumber();
+        emit(state.copyWith(
+          isPaying: false,
+          referenceNumber: refNumber,
+          paymentCompleted: true,
+        ));
       case Error<bool>():
-        return false;
+        emit(state.copyWith(
+          isPaying: false,
+          errorMessage: result.failure.message,
+        ));
     }
+  }
+
+  void resetPaymentCompleted() {
+    emit(state.copyWith(paymentCompleted: false));
+  }
+
+  String _generateReferenceNumber() {
+    final timestamp = DateTime.now().millisecondsSinceEpoch.toString().substring(6);
+    final random = Random().nextInt(900) + 100;
+    return 'TRX-$timestamp$random';
   }
 }

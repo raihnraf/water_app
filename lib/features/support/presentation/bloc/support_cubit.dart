@@ -14,16 +14,22 @@ class SupportCubit extends Cubit<SupportState> {
     final categoriesResult = await _repository.getCategories();
     final ticketsResult = await _repository.getTickets();
 
-    if (categoriesResult is Error || ticketsResult is Error) {
+    final categories = switch (categoriesResult) {
+      Success(:final data) => data,
+      Error() => null,
+    };
+    final tickets = switch (ticketsResult) {
+      Success(:final data) => data,
+      Error() => null,
+    };
+
+    if (categories == null || tickets == null) {
       emit(state.copyWith(
         status: SupportStatus.error,
         errorMessage: 'Gagal memuat data bantuan',
       ));
       return;
     }
-
-    final categories = (categoriesResult as Success).data;
-    final tickets = (ticketsResult as Success).data;
 
     emit(state.copyWith(
       status: SupportStatus.success,

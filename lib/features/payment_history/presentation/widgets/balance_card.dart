@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/utils/helpers.dart';
 import 'package:water_app/features/payment_history/domain/entities/balance.dart';
 
 class BalanceCard extends StatelessWidget {
@@ -62,7 +63,7 @@ class BalanceCard extends StatelessWidget {
                 spacing: 8,
                 children: [
                   Text(
-                    balance.currentBalance,
+                    Helpers.formatCurrency(balance.currentBalance),
                     style: AppTextStyles.h1,
                   ),
                   Row(

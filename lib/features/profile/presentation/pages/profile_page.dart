@@ -4,10 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/widgets/app_sliver_app_bar.dart';
 import 'package:water_app/core/widgets/loading_indicator.dart';
 import 'package:water_app/features/profile/domain/entities/user_profile.dart';
 import 'package:water_app/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:water_app/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:water_app/features/profile/presentation/widgets/settings_card.dart';
 import 'package:water_app/features/profile/presentation/widgets/water_wave_banner.dart';
+import 'package:water_app/injection_container.dart';
 import 'package:water_app/routing/app_routes.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -16,7 +20,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => ProfileCubit()..loadProfile(),
+      create: (_) => sl<ProfileCubit>()..loadProfile(),
       child: const _ProfileView(),
     );
   }
@@ -47,24 +51,7 @@ class _ProfileView extends StatelessWidget {
 
           return CustomScrollView(
             slivers: [
-              // AppBar
-              SliverAppBar(
-                pinned: true,
-                floating: true,
-                backgroundColor: AppColors.surface.withOpacity(0.9),
-                surfaceTintColor: Colors.transparent,
-                title: Text(
-                  AppStrings.appName,
-                  style: AppTextStyles.h3.copyWith(color: AppColors.primary),
-                ),
-                centerTitle: true,
-                actions: [
-                  IconButton(
-                    icon: const Icon(Icons.notifications_outlined),
-                    onPressed: () {},
-                  ),
-                ],
-              ),
+              const AppSliverAppBar(showAvatar: false),
               SliverPadding(
                 padding: const EdgeInsets.all(16),
                 sliver: SliverList(
@@ -224,28 +211,28 @@ class _SettingsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _SettingsItem(
+      SettingsItem(
         icon: Icons.manage_accounts,
         iconColor: AppColors.onPrimaryFixed,
         bgColor: AppColors.primaryFixed,
         title: AppStrings.accountSettings,
         subtitle: AppStrings.accountSettingsDesc,
       ),
-      _SettingsItem(
+      SettingsItem(
         icon: Icons.electric_meter,
         iconColor: AppColors.onSecondaryContainer,
         bgColor: AppColors.secondaryContainer,
         title: AppStrings.linkedMeters,
         subtitle: AppStrings.linkedMetersDesc,
       ),
-      _SettingsItem(
+      SettingsItem(
         icon: Icons.notifications_active,
         iconColor: AppColors.onPrimaryFixed,
         bgColor: AppColors.primaryFixed,
         title: AppStrings.notificationPreferences,
         subtitle: AppStrings.notificationPreferencesDesc,
       ),
-      _SettingsItem(
+      SettingsItem(
         icon: Icons.credit_card,
         iconColor: AppColors.onSecondaryContainer,
         bgColor: AppColors.secondaryContainer,
@@ -261,78 +248,7 @@ class _SettingsGrid extends StatelessWidget {
       mainAxisSpacing: 12,
       crossAxisSpacing: 12,
       childAspectRatio: 1.3,
-      children: items.map((item) => _SettingsCard(item: item)).toList(),
-    );
-  }
-}
-
-class _SettingsItem {
-  final IconData icon;
-  final Color iconColor;
-  final Color bgColor;
-  final String title;
-  final String subtitle;
-
-  _SettingsItem({
-    required this.icon,
-    required this.iconColor,
-    required this.bgColor,
-    required this.title,
-    required this.subtitle,
-  });
-}
-
-class _SettingsCard extends StatelessWidget {
-  final _SettingsItem item;
-
-  const _SettingsCard({required this.item});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.outlineVariant.withOpacity(0.3),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primaryContainer.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: item.bgColor,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(item.icon, color: item.iconColor, size: 20),
-          ),
-          const Spacer(),
-          Text(
-            item.title,
-            style: AppTextStyles.h3.copyWith(fontSize: 14),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 2),
-          Text(
-            item.subtitle,
-            style: AppTextStyles.bodySm.copyWith(fontSize: 11),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
+      children: items.map((item) => SettingsCard(item: item)).toList(),
     );
   }
 }
@@ -343,7 +259,10 @@ class _LogoutButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton.icon(
-        onPressed: () => context.go(AppRoutes.login),
+        onPressed: () {
+          context.read<AuthCubit>().logout();
+          context.go(AppRoutes.login);
+        },
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.error,
           foregroundColor: AppColors.onError,

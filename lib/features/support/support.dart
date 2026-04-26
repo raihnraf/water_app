@@ -1,0 +1,9 @@
+export 'data/repositories/mock_support_repository_impl.dart';
+export 'domain/entities/support_category.dart';
+export 'domain/entities/support_ticket.dart';
+export 'domain/repositories/support_repository.dart';
+export 'presentation/bloc/support_cubit.dart';
+export 'presentation/bloc/support_state.dart';
+export 'presentation/pages/support_page.dart';
+export 'presentation/widgets/category_grid.dart';
+export 'presentation/widgets/ticket_list.dart';

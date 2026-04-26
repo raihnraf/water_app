@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
+import 'package:water_app/core/utils/helpers.dart';
 import 'package:water_app/features/payment_history/domain/entities/transaction.dart';
 
 class TransactionList extends StatelessWidget {
@@ -142,7 +143,9 @@ class _TransactionItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  transaction.amount,
+                  transaction.isNegative
+                      ? '-${Helpers.formatCurrency(transaction.amount)}'
+                      : Helpers.formatCurrency(transaction.amount),
                   style: AppTextStyles.h3.copyWith(
                     color: _getAmountColor(
                       transaction.status,

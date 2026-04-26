@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
+import 'package:water_app/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:water_app/features/auth/presentation/pages/login_page.dart';
 import 'package:water_app/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:water_app/features/payment/presentation/pages/payment_page.dart';
@@ -9,6 +10,7 @@ import 'package:water_app/features/payment_history/presentation/pages/payment_hi
 import 'package:water_app/features/profile/presentation/pages/profile_page.dart';
 import 'package:water_app/features/scanner/presentation/pages/scanner_page.dart';
 import 'package:water_app/features/support/presentation/pages/support_page.dart';
+import 'package:water_app/injection_container.dart';
 import 'package:water_app/routing/app_routes.dart';
 
 class AppRouter {
@@ -17,6 +19,14 @@ class AppRouter {
   static final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutes.login,
+    redirect: (context, state) {
+      final authCubit = sl<AuthCubit>();
+      final isAuth = authCubit.state.status == AuthStatus.authenticated;
+      final isLoginRoute = state.matchedLocation == AppRoutes.login;
+      if (!isAuth && !isLoginRoute) return AppRoutes.login;
+      if (isAuth && isLoginRoute) return AppRoutes.dashboard;
+      return null;
+    },
     routes: [
       // Login route (outside shell)
       GoRoute(

@@ -104,7 +104,7 @@ class _PaymentHistoryView extends StatelessWidget {
                               child: Row(
                                 children: [
                                   Text(
-                                    'Okt 2023',
+                                    'Okt 2026',
                                     style: AppTextStyles.bodySm.copyWith(
                                       color: AppColors.onSurface,
                                     ),

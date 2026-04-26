@@ -4,7 +4,7 @@ class Transaction extends Equatable {
   final String id;
   final String title;
   final String subtitle;
-  final String amount;
+  final double amount;
   final bool isNegative;
   final String status; // 'unpaid' | 'paid' | 'received'
   final String? statusLabel;

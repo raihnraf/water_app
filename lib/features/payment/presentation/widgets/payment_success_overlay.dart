@@ -2,27 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:water_app/core/constants/app_colors.dart';
+import 'package:water_app/core/constants/app_sizes.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
 import 'package:water_app/routing/app_routes.dart';
 
 class PaymentSuccessOverlay {
-  static void show(BuildContext context) {
+  static void show(BuildContext context, {required double amount, required String referenceNumber}) {
     HapticFeedback.lightImpact();
     showDialog(
       context: context,
       barrierDismissible: false,
       barrierColor: AppColors.primary.withOpacity(0.85),
       builder: (context) {
-        return const _PaymentSuccessDialog();
+        return _PaymentSuccessDialog(
+          amount: amount,
+          referenceNumber: referenceNumber,
+        );
       },
     );
   }
 }
 
 class _PaymentSuccessDialog extends StatefulWidget {
-  const _PaymentSuccessDialog();
+  final double amount;
+  final String referenceNumber;
+
+  const _PaymentSuccessDialog({
+    required this.amount,
+    required this.referenceNumber,
+  });
 
   @override
   State<_PaymentSuccessDialog> createState() => _PaymentSuccessDialogState();
@@ -84,13 +94,13 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                 AppColors.primaryContainer.withOpacity(0.95),
               ],
             ),
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(AppSizes.radiusFull),
             border: Border.all(
               color: Colors.white.withOpacity(0.1),
             ),
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(AppSizes.radiusFull),
             child: Stack(
               children: [
                 // Decorative ambient background elements
@@ -119,14 +129,14 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(32),
+                      padding: const EdgeInsets.all(AppSizes.spacing2xl),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       // Success Icon
                       Container(
-                        width: 80,
-                        height: 80,
+                        width: AppSizes.avatarLg,
+                        height: AppSizes.avatarLg,
                         decoration: BoxDecoration(
                           color: AppColors.surfaceContainerLowest,
                           shape: BoxShape.circle,
@@ -140,18 +150,18 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                         ),
                         child: const Icon(
                           Icons.check_circle,
-                          size: 48,
+                          size: AppSizes.iconXxl,
                           color: AppColors.secondary,
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSizes.spacingXl),
                       Text(
                         AppStrings.paymentSuccess,
                         style: AppTextStyles.h1.copyWith(
                           color: AppColors.onPrimary,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSizes.spacingSm),
                       Text(
                         AppStrings.paymentSuccessMessage,
                         textAlign: TextAlign.center,
@@ -159,14 +169,14 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                           color: AppColors.surfaceContainerHigh,
                         ),
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: AppSizes.spacing2xl),
                       // Glassmorphism Receipt Card
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(24),
+                        padding: const EdgeInsets.all(AppSizes.spacingXl),
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(AppSizes.radiusXl),
                           border: Border.all(
                             color: Colors.white.withOpacity(0.15),
                           ),
@@ -183,7 +193,7 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                                   ),
                                 ),
                                 Text(
-                                  'Rp 452.500',
+                                  Helpers.formatCurrency(widget.amount),
                                   style: AppTextStyles.h2.copyWith(
                                     color: AppColors.onPrimary,
                                   ),
@@ -192,18 +202,18 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                             ),
                             Divider(
                               color: Colors.white.withOpacity(0.15),
-                              height: 24,
+                              height: AppSizes.spacingXl,
                             ),
-                            const _ReceiptRow(
+                            _ReceiptRow(
                               label: AppStrings.refNumber,
-                              value: 'TRX-88291002',
+                              value: widget.referenceNumber,
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AppSizes.spacingMd),
                             _ReceiptRow(
                               label: AppStrings.dateTime,
                               value: Helpers.formatDateTime(now),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AppSizes.spacingMd),
                             const _ReceiptRow(
                               label: AppStrings.paymentMethod,
                               value: AppStrings.qris,
@@ -211,7 +221,7 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                           ],
                         ),
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: AppSizes.spacing2xl),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -222,9 +232,9 @@ class _PaymentSuccessDialogState extends State<_PaymentSuccessDialog>
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.surfaceContainerLowest,
                             foregroundColor: AppColors.primary,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            padding: const EdgeInsets.symmetric(vertical: AppSizes.spacingLg),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                             ),
                             elevation: 0,
                           ),

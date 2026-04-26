@@ -1,8 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:water_app/core/utils/result.dart';
 import 'package:water_app/features/auth/domain/entities/user.dart';
+import 'package:water_app/features/auth/domain/repositories/auth_repository.dart';
 
-enum AuthStatus { initial, authenticated, unauthenticated }
+enum AuthStatus { initial, loading, authenticated, unauthenticated }
 
 class AuthState extends Equatable {
   final AuthStatus status;
@@ -15,38 +17,75 @@ class AuthState extends Equatable {
 
   AuthState copyWith({
     AuthStatus? status,
-    User? user,
+    Object? user = _sentinel,
   }) {
     return AuthState(
       status: status ?? this.status,
-      user: user ?? this.user,
+      user: user == _sentinel ? this.user : user as User?,
     );
   }
+
+  static const _sentinel = Object();
 
   @override
   List<Object?> get props => [status, user];
 }
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(const AuthState());
+  final AuthRepository repository;
 
-  Future<void> login() async {
-    await Future.delayed(const Duration(milliseconds: 800));
-    emit(
-      state.copyWith(
-        status: AuthStatus.authenticated,
-        user: const User(
-          id: 'USR-001',
-          name: 'Rina Wulandari',
-          email: 'rina.wulandari@email.co.id',
-          phone: '+62 812-9876-5432',
-          isVerified: true,
-        ),
-      ),
-    );
+  AuthCubit(this.repository) : super(const AuthState());
+
+  Future<void> login({required String phone}) async {
+    emit(state.copyWith(status: AuthStatus.loading));
+    final result = await repository.login(phone: phone);
+    switch (result) {
+      case Success<User>():
+        emit(
+          state.copyWith(
+            status: AuthStatus.authenticated,
+            user: result.data,
+          ),
+        );
+      case Error<User>():
+        emit(state.copyWith(status: AuthStatus.unauthenticated));
+    }
   }
 
-  void logout() {
+  Future<void> loginWithWhatsApp({required String phone}) async {
+    emit(state.copyWith(status: AuthStatus.loading));
+    final result = await repository.loginWithWhatsApp(phone: phone);
+    switch (result) {
+      case Success<User>():
+        emit(
+          state.copyWith(
+            status: AuthStatus.authenticated,
+            user: result.data,
+          ),
+        );
+      case Error<User>():
+        emit(state.copyWith(status: AuthStatus.unauthenticated));
+    }
+  }
+
+  Future<void> loginWithGoogle() async {
+    emit(state.copyWith(status: AuthStatus.loading));
+    final result = await repository.loginWithGoogle();
+    switch (result) {
+      case Success<User>():
+        emit(
+          state.copyWith(
+            status: AuthStatus.authenticated,
+            user: result.data,
+          ),
+        );
+      case Error<User>():
+        emit(state.copyWith(status: AuthStatus.unauthenticated));
+    }
+  }
+
+  Future<void> logout() async {
+    await repository.logout();
     emit(const AuthState(status: AuthStatus.unauthenticated));
   }
 }

@@ -5,6 +5,7 @@ import 'package:water_app/core/constants/app_colors.dart';
 import 'package:water_app/core/constants/app_strings.dart';
 import 'package:water_app/core/constants/app_text_styles.dart';
 import 'package:water_app/core/utils/helpers.dart';
+import 'package:water_app/core/widgets/app_sliver_app_bar.dart';
 import 'package:water_app/core/widgets/loading_indicator.dart';
 import 'package:water_app/features/payment/presentation/bloc/payment_cubit.dart';
 import 'package:water_app/features/payment/presentation/bloc/payment_state.dart';
@@ -36,49 +37,7 @@ class _PaymentView extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            pinned: true,
-            floating: true,
-            backgroundColor: AppColors.surface.withOpacity(0.9),
-            surfaceTintColor: Colors.transparent,
-            title: Text(
-              AppStrings.appName,
-              style: AppTextStyles.h3.copyWith(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            centerTitle: true,
-            leading: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.outlineVariant.withOpacity(0.3),
-                  ),
-                ),
-                child: ClipOval(
-                  child: Image.network(
-                    'https://i.pravatar.cc/150?img=5',
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.person,
-                      color: AppColors.outline,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            leadingWidth: 56,
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.notifications_outlined),
-                color: AppColors.primary,
-                onPressed: () {},
-              ),
-            ],
-          ),
+          const AppSliverAppBar(),
           SliverPadding(
             padding: const EdgeInsets.all(16),
             sliver: SliverList(
